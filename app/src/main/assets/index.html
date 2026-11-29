@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的西语单词本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly study tool, quick, phone-first
+   IDEA: the handwritten notebook turned into a deck of index cards
+   PICTURE: one big flip card at the top, the thing you use
+   COLOUR: Spanish red band, white paper, saffron for importance marks
+   TYPE: Outfit for Spanish, Noto Sans SC for Chinese; LAYOUT: tabs, card, three answer buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15121a);--ink:light-dark(#1b1720,#f1edf3);--mut:light-dark(#6b6470,#a79fae);--line:light-dark(#e8e3ea,#2c2732);--card:light-dark(#fff,#1e1a24);--red:#c41e3a;--redk:light-dark(#fbe9ec,#3a1820);--gold:#e9a800;--ok:light-dark(#1f7a4d,#5fd39a);--soft:light-dark(#f6f3f7,#201c26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.zh{font-family:"Noto Sans SC",system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:18px max(5vw,16px) 0}
+header h1{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 14px;font-size:14px;opacity:.92}
+.stats b{font-size:20px;display:block}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:#fff;opacity:.75;font:600 15px Outfit,"Noto Sans SC";padding:12px 14px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px}
+nav button.on{background:var(--bg);color:var(--red);opacity:1}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+select,input{font:16px Outfit,"Noto Sans SC";padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Outfit,"Noto Sans SC";cursor:pointer;min-height:40px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{position:relative;border:1.5px solid var(--line);border-radius:22px;background:var(--card);min-height:300px;padding:26px 22px 22px;cursor:pointer;box-shadow:0 10px 30px -18px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center;text-align:center;transition:transform .25s}
+.card.pop{transform:scale(.97)}
+.card .w{font-size:clamp(28px,7vw,42px);font-weight:800;line-height:1.1;text-wrap:balance}
+.card .hint{color:var(--mut);font-size:14px;margin-top:14px}
+.card .m{font-size:21px;margin-top:14px;font-weight:600}
+.ex{margin-top:16px;padding:12px 14px;background:var(--soft);border-radius:14px;text-align:left;font-size:16px}
+.ex i{display:block;color:var(--mut);font-style:normal;font-size:14px;margin-top:2px}
+.pos{margin-top:12px;font-size:15px;color:var(--mut)}.pos b{color:var(--red);margin-right:4px}.note{margin-top:10px;text-align:left;font-size:14px;padding:8px 12px;border-radius:12px;background:light-dark(#fff4d6,#3a2f10);color:light-dark(#6b4c00,#f2c84b)}.pb{font-style:normal;color:var(--red);font-weight:600}.nt{color:light-dark(#8a6200,#f2c84b);font-size:13px}.opt small{color:var(--mut)}.fam{margin-top:10px;text-align:left;font-size:14px;color:var(--mut)}
+.tag{position:absolute;top:14px;left:16px;font-size:13px;color:var(--mut)}
+.stars{position:absolute;top:12px;right:52px;color:var(--gold);font-size:16px;letter-spacing:1px}
+.say{position:absolute;top:6px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--redk);color:var(--red);font-size:18px;cursor:pointer}
+.ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.ans button{border:0;border-radius:16px;padding:14px 6px;font:700 16px Outfit,"Noto Sans SC";cursor:pointer;min-height:56px}
+.b0{background:var(--redk);color:var(--red)}.b1{background:light-dark(#fff4d6,#3a2f10);color:light-dark(#8a6200,#f2c84b)}.b2{background:light-dark(#e2f4ea,#123222);color:var(--ok)}
+.ans small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 12px}.prog div{height:100%;background:var(--red);transition:width .3s}
+.meta{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.empty{text-align:center;padding:40px 10px;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px 16px;margin-top:10px;font:16px "Noto Sans SC",Outfit;cursor:pointer;min-height:52px}
+.opt.r{border-color:var(--ok);background:light-dark(#e2f4ea,#123222)}.opt.x{border-color:var(--red);background:var(--redk)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.row .es{font-weight:600}.row .cn{grid-column:1/-1;color:var(--mut);font-size:15px}
+.row .lv{color:var(--gold);white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.box{border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px;background:var(--card)}
+.box h3{margin:0 0 6px;font-size:19px;color:var(--red)}
+.box p{margin:4px 0}
+.big{font-size:34px;font-weight:800;text-align:center;margin:8px 0}
+.main-btn{background:var(--red);color:#fff;border:0;border-radius:14px;padding:12px 20px;font:700 16px Outfit,"Noto Sans SC";cursor:pointer;min-height:48px}
+details{margin-top:26px;color:var(--mut);font-size:14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body>
+<header><h1>Mi cuaderno · 西语单词本</h1>
+<div class="stats" id="stats"></div>
+<nav id="nav"><button data-v="study" class="on">背卡片</button><button data-v="quiz">测验</button><button data-v="list">词表</button><button data-v="roots">词根词族</button><button data-v="conf">易混词</button></nav></header>
+<main id="main"></main>
+<script>const RAW=`aunque|尽管、虽然 although|c|2|Aunque llueve, salgo a correr.|尽管下雨，我还是去跑步。
+a pesar de|尽管（+名词；+que 接从句）|c|2|A pesar de la lluvia, el pedido llegó a tiempo.|尽管下雨，订单还是准时到了。
+sin embargo|然而|c|2|El precio es alto; sin embargo, la calidad es excelente.|价格偏高，然而质量非常好。
+quizá(s)|也许 perhaps|c|0|Quizás lleguemos tarde.|也许我们会迟到。
+en vez de|而不是 instead of|c|2|Usa el estuche en vez de la bolsa.|用耳机盒，而不是袋子。
+a través de|通过（某种方式）；穿过|c|1|Lo supe a través de un cliente.|我是通过一位客户知道的。
+mediante / por medio de|通过、借助|c|1|Se conecta mediante Bluetooth.|它通过蓝牙连接。
+cualquier|任何（名词前）any|c|0|Llámame a cualquier hora.|任何时候都可以给我打电话。
+tener en cuenta|考虑、顾及|c|1|Ten en cuenta el precio del transporte.|要考虑运费。
+hacer que|使得、让|c|0|La música hace que me relaje.|音乐让我放松。
+sobre todo|尤其是、特别是（笔记里写了 6 次！）|c|2|Me gusta el diseño, sobre todo el color.|我喜欢这个设计，尤其是颜色。
+o sea|换句话说、也就是说|c|0|Llega el lunes, o sea, dentro de dos días.|周一到，也就是两天后。
+es decir|也就是说|c|0|Es inalámbrico, es decir, sin cables.|它是无线的，也就是说没有线。
+de hecho|实际上|c|0|De hecho, ya lo sabía.|实际上，我早就知道了。
+por lo tanto|因此（= por eso）|c|2|Llueve; por lo tanto, conduce despacio.|下雨了，因此开慢点。
+por ese motivo|出于这个原因|c|0|Por ese motivo, cambiamos el diseño.|出于这个原因，我们改了设计。
+el motivo es que|原因是…；los motivos son: 理由如下|c|1|El motivo es que el stock se agotó.|原因是库存卖光了。
+por motivos de|出于…的原因|c|0|Cerrado por motivos de seguridad.|出于安全原因关闭。
+por el contrario|相反地|c|0|No es caro; por el contrario, es barato.|不贵；相反，很便宜。
+en cambio|相反、而…|c|0|Yo prefiero el negro; él, en cambio, el blanco.|我喜欢黑色，而他喜欢白色。
+mientras|同时、当…的时候|c|0|Escucho música mientras conduzco.|我边开车边听音乐。
+a no ser que|除非（+虚拟式）|c|1|No salgo, a no ser que haga sol.|除非出太阳，否则我不出门。
+salvo|除了；除非；完好的|c|0|Todos vinieron salvo Ana.|除了安娜大家都来了。
+menos|除…之外；更少|c|0|Trabajo todos los días menos el domingo.|除周日外我每天上班。
+o si no|否则（笔记写成 o sino）|c|0|Date prisa, o si no perderás el tren.|快点，否则会错过火车。
+desde … hasta …|从…到…|c|0|Abierto desde las 9 hasta las 18.|从9点开到18点。
+tan pronto como sea posible|尽快 ASAP|c|1|Envíame el precio tan pronto como sea posible.|请尽快把价格发给我。
+a más tardar|最迟|c|0|Lo necesito el viernes a más tardar.|我最迟周五需要。
+en la medida de lo posible|尽可能|c|0|Evita los atascos en la medida de lo posible.|尽可能避开堵车。
+si fuera necesario|如有必要|c|0|Si fuera necesario, te llamo.|如有必要我给你打电话。
+de esta forma|通过这种方式|c|0|De esta forma ahorramos tiempo.|这样我们能节省时间。
+de repente|突然；repentino 突然的|c|1|De repente, se apagó la luz.|突然，灯灭了。
+tiene que ver con|与…有关；no tiene que ver con 无关|c|0|Esto no tiene que ver con el precio.|这和价格无关。
+en cuanto a|关于、至于|c|0|En cuanto a la batería, dura 30 horas.|至于电池，能用30小时。
+la mayoría de|大多数；una minoría de 少数|c|0|La mayoría de los clientes prefiere el blanco.|大多数客户喜欢白色。
+la realidad es que|现实是…|c|0|La realidad es que no hay stock.|现实是没货了。
+cada cierto tiempo|每隔一段时间|c|0|Revisa los neumáticos cada cierto tiempo.|每隔一段时间检查轮胎。
+tanto de día como de noche|无论白天还是夜晚|c|0|Se ve bien tanto de día como de noche.|无论白天黑夜都看得清。
+lo mires por donde lo mires|无论从哪个角度看|c|0|Lo mires por donde lo mires, es un buen precio.|怎么看都是个好价格。
+a partir de|从…起；a partir de ahora 从现在起|c|0|A partir de ahora, hablamos en español.|从现在起我们说西语。
+estar al tanto de|了解、知晓|c|0|Estoy al tanto de las novedades.|我了解最新动态。
+se trata de|关于、问题在于|c|1|No se trata de dinero, se trata de principios.|这不是钱的问题，是原则问题。
+hacer falta|需要（无人称）；falta 缺少|c|0|No hace falta traer nada.|什么都不用带。
+puede ser que|可能是…（+虚拟式）|c|0|Puede ser que llegue tarde.|可能会迟到。
+llevar a cabo|执行、实施|c|0|Vamos a llevar a cabo el plan.|我们要实施这个计划。
+hacer caso a|理会、听从|c|0|No me hace caso.|他不理我。
+dejar de + inf.|停止做某事|c|0|Dejé de fumar.|我戒烟了。
+todo el mundo|所有人（不是"全世界"！）|c|1|Todo el mundo habla de este modelo.|大家都在谈论这款。
+vivir el momento|享受当下|c|0|Hay que vivir el momento.|要活在当下。
+algo / alguien|某事 / 某人；alguna vez 某次|c|0|¿Necesitas algo más?|你还需要别的吗？
+a veces|有时|c|0|A veces trabajo desde casa.|我有时在家办公。
+todavía|仍然、还|c|0|Todavía no ha llegado.|还没到。
+aún / aun|aún＝仍然、更；aun＝甚至|c|0|Es aún mejor que el anterior.|比上一款还要好。
+así|这样、如此|c|0|Hazlo así.|这样做。
+apenas|几乎不、刚刚 barely|c|0|Apenas pesa 5 gramos.|几乎只有5克重。
+nunca|从不、决不|c|1|Nunca uses el móvil al volante.|开车时决不要用手机。
+tampoco|也不 neither|c|0|Yo tampoco lo sé.|我也不知道。
+durante|在…期间|c|0|Durante el viaje escuché música.|旅途中我听了音乐。
+alrededor (de)|周围；大约|c|1|Cuesta alrededor de 100 euros.|大约100欧。
+hacia|朝向|c|2|Gira hacia la derecha.|向右转。
+encima / debajo|在上面 / 在下面|c|1|Deja la caja encima de la mesa.|把盒子放在桌上。
+delante / detrás|在前 / 在后|c|0|El coche de detrás pita.|后面的车在按喇叭。
+dentro / fuera|在里 / 在外|c|0|Los auriculares están dentro del estuche.|耳机在盒子里。
+arriba / abajo|向上 / 向下|c|1|La cuesta hacia arriba.|上坡。
+lejos / cerca|远 / 近|c|0|La tienda está cerca.|店就在附近。
+mano a mano|一对一|c|0|
+fuera de serie|非凡的、出众的|c|1|Tiene una calidad de sonido fuera de serie.|音质非凡。
+sin precedentes|空前的|c|0|Un éxito sin precedentes.|空前的成功。
+dar a luz|生孩子|c|0|
+quedar|留下、处于、剩余、保持（写了 5 次！）|v|2|Solo quedan dos unidades.|只剩两件了。
+quitar|拿走、去掉 remove（≠quedar）|v|1|Quita el auricular del estuche.|把耳机从盒子里拿出来。
+conseguir|获得、做到；conseguir que 使得|v|2|Si no lo consigues, pide ayuda.|做不到就找人帮忙。
+lograr|取得、做到 achieve|v|1|Logramos el objetivo de ventas.|我们完成了销售目标。
+alcanzar|赶上、够到、达到；alcance 范围|v|1|La batería alcanza 30 horas.|电池续航达到30小时。
+seguir|跟随、继续；seguido 连续的|v|0|Sigue recto.|直走。
+obligar|强迫（不是"责任"！obligación 才是）|v|2|La ley obliga a usar el cinturón.|法律强制系安全带。
+evitar|避免 avoid；inevitable 不可避免的|v|1|Evita frenar de golpe.|避免急刹车。
+prevenir|预防、预见；precaución 预防措施|v|1|Más vale prevenir que curar.|预防胜于治疗。
+prever|预见；imprevisto 意外的|v|2|Fue un gasto imprevisto.|这是一笔意外开支。
+negar|否认、拒绝；摇头|v|1|Negó con la cabeza.|他摇头拒绝。
+reconocer|认出、承认|v|0|No te reconocí.|我没认出你。
+conocer|了解、认识|v|0|Conozco bien el mercado.|我很了解市场。
+proponer|提议 propose|v|0|Te propongo un precio.|我给你提个价。
+imponer|强加|v|0|
+posponer|推迟 postpone|v|0|Posponemos la reunión.|我们推迟会议。
+exponer|展出；使暴露|v|1|No lo expongas al sol.|别让它暴晒。
+componer|组成；创作|v|0|
+mostrar|出示、展示 show；muestra 样品|v|2|Te muestro el nuevo modelo.|我给你展示新款。
+influir|影响|v|1|El clima influye en las ventas.|天气影响销量。
+respirar|呼吸；inspirar 吸气 / espirar 呼气|v|1|Respira hondo.|深呼吸。
+tratar|对待；处理；maltratar 虐待|v|1|Trata bien a los clientes.|善待客户。
+perjudicar|危害、伤害|v|0|
+autorizar|批准|v|0|
+estornudar|打喷嚏|v|0|
+mezclar|混合 mix|v|0|
+soplar|吹 blow|v|0|
+coger|拿、抓、搭乘 take / catch|v|1|Cojo el autobús.|我坐公交。
+recoger|捡起、收集、取（货）|v|1|Puedes recoger el pedido mañana.|你明天可以来取订单。
+escoger|挑选 pick|v|1|Escoge el color que quieras.|挑你喜欢的颜色。
+elegir|选择；选举|v|0|
+entregar|交付、交出|v|1|Entregamos las muestras el lunes.|我们周一交样品。
+repartir|分配、配送；repartidor 配送员|v|0|
+saltar|跳；saltarse un semáforo 闯红灯|v|0|
+avisar|通知、提醒；aviso 通知|v|1|Avísame cuando llegue.|到了告诉我。
+advertir|警告、提醒；advertencia 警告|v|2|Te advierto: es frágil.|提醒你：它易碎。
+indicar|指出、告知|v|0|
+destacar|突出、强调|v|0|Quiero destacar la autonomía.|我想强调续航。
+ceder|让出、放弃；ceda el paso 让行|v|1|Cede el paso a los peatones.|给行人让路。
+respetar|尊重、遵守；respeto 尊重|v|0|
+fijar|固定、确定、注意；fijo 固定的|v|1|Fijamos la fecha de entrega.|我们定下交货日期。
+dibujar|画、绘图；dibujo 图案|v|1|
+pintar|涂、画（上色）|v|0|
+aparecer / desaparecer|出现 / 消失|v|1|El icono aparece en la pantalla.|图标出现在屏幕上。
+parecer|看起来像、觉得（≠aparecer）|v|2|Parece fácil, pero no lo es.|看起来容易，其实不然。
+pisar|踩；pisar el freno 踩刹车|v|1|Pisa el freno suavemente.|轻踩刹车。
+soltar|松开、放掉|v|1|Suelta el freno de mano.|松开手刹。
+echar|扔、倒、加（油）|v|1|Hay que echar gasolina.|得加油了。
+tirar|扔；拉（门上写 tirar＝拉）|v|2|No tires la caja.|别扔盒子。
+lanzar|抛出；发布（产品）|v|1|Vamos a lanzar el producto en marzo.|我们三月发布产品。
+arrojar|用力扔|v|0|
+apagar / encender|关掉、熄灭 / 打开、点燃|v|1|Apaga la luz al salir.|出门时关灯。
+arrancar|启动（车）；拔起|v|2|El coche no arranca.|车打不着火。
+acabar|完成、结束；acabar de 刚刚|v|2|Acabo de llegar.|我刚到。
+empezar / comenzar|开始（↔ terminar 结束）|v|0|
+distraer|使分心；traer 带来|v|1|El móvil te distrae al conducir.|开车时手机会让你分心。
+equivocarse|弄错；equivocado 错的|v|1|Me equivoqué de número.|我打错号码了。
+colocar|放置、安放|v|1|Coloca los auriculares en el estuche.|把耳机放进盒里。
+apartar|分开、移开|v|0|
+colaborar|合作|v|0|Colaboramos con distribuidores europeos.|我们和欧洲经销商合作。
+estropear|损坏、弄坏|v|1|El agua puede estropear el cargador.|水会弄坏充电器。
+expulsar|排出、驱逐|v|0|
+emitir|发出（声音、气体）|v|0|
+asegurar(se) de que|确保|v|0|Asegúrate de que está cargado.|确保已充好电。
+garantizar|保证|v|0|Garantizamos la entrega en 48 horas.|保证48小时内送达。
+proteger|保护|v|1|La funda protege el móvil.|保护壳保护手机。
+atender|照看、接待、关注|v|0|
+confiar|信任；confiado 自信的|v|1|Confía en mí.|相信我。
+sujetar|固定住、抓牢|v|2|Sujeta bien el volante.|握牢方向盘。
+abrochar|扣上（安全带、扣子）|v|1|Abróchate el cinturón.|系好安全带。
+cumplir|履行、完成；满（岁）|v|1|Cumplimos el plazo.|我们按期完成了。
+arrastrar|拖、拉|v|1|
+empujar|推 push|v|0|
+estorbar|妨碍、碍事；estorbo 障碍|v|1|Esa caja estorba.|那个盒子碍事。
+molestar|打扰|v|1|Perdona que te moleste.|抱歉打扰你。
+medir|测量；medida 尺寸|v|1|
+encargar|委托、订购；负责|v|0|Encargamos 500 unidades.|我们订了500件。
+soler|习惯于、经常（+inf.）|v|2|Suelo correr por la mañana.|我通常早上跑步。
+fallar|失败、出故障 fail（笔记写成 fallir）|v|0|
+dejar|放、留下、让|v|0|
+bloquear|封锁、锁住|v|0|
+parpadear|眨眼、闪烁|v|1|La luz parpadea cuando se carga.|充电时指示灯闪烁。
+chocar|撞|v|0|
+calentar / enfriar|加热 / 冷却|v|0|
+pegar|粘、贴；打|v|2|Pega la etiqueta en la caja.|把标签贴在盒子上。
+descubrir / cubrir|发现、揭开 / 覆盖|v|1|
+rodar|滚动；拍摄|v|0|
+agarrar|抓住；garra 爪子|v|1|
+eliminar|除去|v|0|
+fabricar|制造、生产|v|0|
+formar|形成、组成；deformar 使变形|v|0|
+gastar|花费、消耗；desgastar 磨损|v|0|Gasta más combustible.|更费油。
+patinar|滑冰；打滑|v|2|El coche patinó en el hielo.|车在冰上打滑了。
+resbalar|滑倒|v|1|
+deslizar|滑动 slide|v|2|Desliza el dedo para subir el volumen.|滑动手指调高音量。
+derrapar|（车）侧滑|v|0|
+vibrar|振动；vibración|v|0|
+comprobar|核实、确认 check（写了 4 次）|v|2|Comprueba que está apagado.|确认一下已经关了。
+revisar|检查、检修；inspección 检查|v|0|
+controlar|检查、控制|v|1|
+equilibrar|使平衡|v|0|
+perder / ganar|丢失、输 / 获得、赢|v|1|
+cortar|切、剪|v|1|
+apretar / aflojar|拧紧、挤 / 松开|v|0|
+conservar|保存、保持|v|0|
+esquivar|躲开|v|0|
+regular|调节、规定|v|0|
+sobrevivir|存活；sobrar 剩余|v|0|
+arreglar|修理、整理、安排|v|1|Hay que arreglar el coche.|得修车了。
+instalar|安装|v|1|Instala la app primero.|先安装应用。
+pedir|请求、订；pedido 订单|v|0|
+impedir|阻止|v|1|La lluvia impidió la entrega.|下雨导致没能送货。
+superar|超过、克服|v|1|Las ventas superaron lo previsto.|销量超出预期。
+provocar|引起、挑衅|v|1|La lluvia provocó un atasco.|下雨造成了堵车。
+enganchar|钩住；gancho 钩子|v|0|
+torcer|扭、弯；retorcer 拧|v|1|
+suceder|发生；接续|v|0|
+caer|掉落；caída 掉落|v|1|Se me cayó el auricular.|我的耳机掉了。
+quemar|烧 burn|v|1|
+arder|燃烧|v|2|
+caducar|过期（笔记写"损坏"）|v|0|
+llenar / rellenar|装满 / 再装满、填写|v|0|
+rozar|擦、蹭|v|0|
+doblar|折叠；拐弯|v|0|
+apoyar|倚靠；支持；apoyo 支持|v|2|Apoya la cabeza en el cojín.|把头靠在靠垫上。
+relajar|放松|v|0|
+colgar|挂；挂断电话|v|0|
+inclinar|使倾斜；inclinado 倾斜的|v|0|
+explotar|爆炸；开发|v|0|
+contaminar|污染（写了 4 次）|v|2|Los coches contaminan el aire.|汽车污染空气。
+montar|骑；组装；上车|v|0|
+invadir|侵入|v|0|
+adelantar|超车；提前|v|1|No adelantes en curva.|弯道不要超车。
+recordar|记得；提醒|v|0|
+aconsejar|建议、劝告；consejo 建议|v|1|Te aconsejo descansar.|我建议你休息。
+apuntar|瞄准；记下|v|0|
+curar|治愈|v|0|
+herir|使受伤；herido 受伤的|v|0|
+trasladar|搬迁、转移（不是 translate！翻译＝traducir）|v|0|
+acampar|露营|v|0|
+guiar|引导；guía 导游|v|0|
+permitir|允许|v|0|
+aprovechar|利用 take advantage|v|0|Aprovecha la oferta.|抓住优惠。
+destinar|指定用于；está destinado a 专用于|v|0|
+sacar|取出 take out|v|0|
+cometer|犯（错、罪）|v|0|
+aumentar / disminuir|增加 / 减少|v|2|Las ventas aumentaron un 10 por ciento.|销量增长了10%。
+detener|停住；拘留|v|0|
+desplazar(se)|移动|v|1|
+suponer|假设；构成（suponer un peligro 构成危险）|v|0|
+retroceder|后退|v|0|
+sobrepasar|超过|v|0|
+acelerar / desacelerar|加速 / 减速|v|1|
+frenar|刹车；freno 刹车装置|v|2|Frena antes de la curva.|入弯前刹车。
+retener|保留、扣住|v|0|
+surgir|出现、产生|v|0|
+desviar|使偏离、改道|v|2|Desviaron el tráfico por obras.|因施工交通改道。
+atrapar|困住；quedar atrapado 被困|v|2|Quedamos atrapados en un atasco.|我们被困在堵车里。
+preparar|准备|v|0|
+agitar|摇动|v|0|
+dudar|怀疑；indudable 无疑的|v|1|
+socorrer|救助|v|0|
+tapar|盖上|v|0|
+crear|创造|v|1|
+enviar|发送、寄（写了 4 次）|v|2|Te envío el catálogo por correo.|我把目录邮件发给你。
+meter(se)|放入 / 进入|v|1|Mete el cable en la caja.|把线放进盒子。
+acostumbrarse|习惯|v|0|
+levantar|抬起|v|0|
+convertir|转变|v|0|
+empañar|起雾、弄模糊|v|0|
+intentar|试图|v|1|Intenta otra vez.|再试一次。
+volcar|翻倒|v|0|
+ampliar|扩大；amplio 宽敞的|v|0|
+contar|数；讲述；cuenta 账|v|0|
+obedecer|服从|v|0|
+borrar|擦掉、删除；borroso 模糊的|v|1|
+recorrer|走遍；recorrido 路线|v|1|
+madrugar|早起；madrugada 凌晨|v|0|
+descansar|休息|v|0|
+pesar|称重、有…重|v|0|Pesa solo 4 gramos.|只重4克。
+enseñar / aprender|教 / 学|v|0|
+oír|听见|v|0|
+calmar|使平静|v|0|
+digerir|消化|v|0|
+encontrar|找到；觉得|v|1|
+valorar|评估、重视|v|1|Valoramos tu opinión.|我们重视你的意见。
+huir|逃跑|v|0|
+salvar|救|v|0|
+asustar|吓|v|1|
+sudar|出汗；sudor 汗|v|1|
+tumbarse|躺下|v|1|
+vomitar|呕吐|v|0|
+clavar|钉入|v|0|
+empeorar|恶化|v|0|
+depositar|存放；depósito 油箱|v|0|
+avanzar|前进|v|0|
+procurar|尽量、设法|v|0|
+golpear|撞击、敲打；golpe 撞击|v|2|
+vigilar|看管、监视|v|0|
+ahorrar|节省（≠ahora 现在）|v|2|Ahorra batería.|省电。
+destruir|摧毁|v|0|
+emplear|使用；雇用；empleado 雇员|v|2|
+luchar|战斗|v|0|
+matricular|注册、登记|v|0|
+compartir|分享、共享|v|2|Comparte el enlace.|分享链接。
+alquilar|租|v|0|
+recuperar|恢复 recover|v|1|
+desplegar / plegar|展开 / 折叠；plegable 可折叠的|v|1|Un teléfono plegable.|折叠屏手机。
+divertirse|娱乐、玩得开心|v|0|
+disfrutar|享受|v|0|Disfruta de tu música.|享受你的音乐。
+navegar|航行；上网|v|0|
+despertar|叫醒；despertador 闹钟|v|0|
+arañar|挠、划|v|0|
+sumergir|浸入|v|1|
+ajustar|调整、贴合|v|0|
+sostener|支撑、维持|v|0|
+incluir|包括|v|0|El precio incluye el cargador.|价格包含充电器。
+reír / sonreír|笑 / 微笑|v|0|
+llorar|哭；llanto 哭声|v|0|
+crecer|生长|v|0|
+atraer|吸引|v|0|
+grabar|录音、录像；grabadora 录音机|v|1|
+acceder|进入；同意|v|0|
+encuadrar|取景、构图|v|1|
+ofrecer|提供 offer|v|1|Ofrecemos dos años de garantía.|我们提供两年保修。
+integrar|整合|v|0|
+sugerir|建议|v|1|
+añadir|添加|v|1|
+agotar|用尽；agotado 售罄|v|0|
+ubicar|定位；ubicación 位置|v|0|
+ocultar|隐藏|v|1|
+exigir|要求；exigente 高要求的|v|1|El cliente exige calidad.|客户要求质量。
+expresar|表达|v|0|
+proporcionar|提供 provide|v|2|Proporciona 30 horas de música.|提供30小时音乐播放。
+enlazar|连接、配对|v|2|Enlaza los auriculares con el móvil.|把耳机和手机配对。
+asentir|点头同意|v|0|
+cargar|充电；装载|v|0|
+preocuparse|担心|v|1|No te preocupes.|别担心。
+entrenar|训练|v|1|
+actualizar|更新（软件）|v|1|Actualiza el firmware.|更新固件。
+disponer|安排；disponer de 拥有|v|0|
+prestar|借出；prestar atención 注意|v|2|Presta atención a la carretera.|注意路面。
+lesionar|伤害；lesión 损伤|v|0|
+rodear|围绕|v|0|
+invertir|投资|v|0|
+andar / caminar|走|v|0|
+reponer|补充、更换；repuesto 备件|v|1|
+helar / congelar|结冰 / 冷冻|v|0|
+atropellar|撞（人）、碾；atropello 车祸|v|0|
+distinto|不同的（=diferente，写了 4 次）|a|2|Tenemos tres colores distintos.|我们有三种不同的颜色。
+idéntico|一样的|a|0|
+adecuado|合适的、适当的|a|2|Es el regalo adecuado.|这是合适的礼物。
+apropiado|合适的|a|0|
+cómodo / incómodo|舒服 / 不舒服|a|1|Son muy cómodos para correr.|戴着跑步很舒服。
+ligero / pesado|轻 / 重（pesado 也指烦人、迟缓）|a|0|
+corto / largo|短 / 长|a|0|
+lento / rápido|慢 / 快；despacio 慢慢地|a|1|
+quieto / inquieto|静止的 / 不安的|a|0|
+tranquilo|平静的|a|0|
+recto / curvo|直 / 弯|a|0|
+abierto / cerrado|开着的 / 关着的|a|0|
+triste|悲伤|a|0|
+peligroso|危险的；peligro 危险|a|2|Es peligroso usar el móvil al volante.|开车用手机很危险。
+delgado / gordo|瘦 / 胖|a|0|
+falso|假的、错的|a|0|
+suave / duro|柔和的 / 硬的|a|1|
+intenso|强烈的|a|0|
+húmedo / seco|潮湿 / 干燥；mojado 湿的|a|0|
+grueso / fino|粗厚 / 细薄|a|0|
+parecido|相似的|a|2|Es muy parecido al modelo anterior.|和上一款很像。
+lateral|侧面的|a|2|El botón lateral.|侧边按钮。
+ordenado|整洁的、有条理的|a|0|
+frágil|易碎的|a|0|
+brusco|突然的、粗鲁的|a|1|Un frenazo brusco.|急刹车。
+inesperado|意外的|a|0|
+grave|严重的|a|0|
+útil|有用的|a|0|
+trasero|后面的|a|0|
+propio|自己的|a|0|
+llano|平坦的（≠lleno 满的）|a|1|
+oscuro / claro|暗、深色 / 亮、浅色|a|2|Azul oscuro o azul claro?|深蓝还是浅蓝？
+provisional|临时的|a|0|
+moderado|适度的、温和的|a|0|
+bastante|相当、足够|a|0|
+estrecho|窄的、紧的|a|0|
+vacío / lleno|空 / 满|a|0|
+deslizante|易滑的|a|0|
+anterior / posterior|之前的 / 之后的|a|1|
+reciente|最近的、新的|a|0|
+normal / anormal|正常 / 不正常|a|0|
+próximo|下一个；邻近的|a|1|La próxima semana.|下周。
+único|唯一的|a|0|
+imprescindible|必不可少的|a|0|
+sencillo|简单的|a|0|
+espeso|浓稠（↔ líquido 液体的）|a|0|
+amplio|宽敞的|a|1|
+actual|当前的（不是 actually！）|a|0|
+común|共同的、常见的|a|0|
+profundo|深的、深刻的；hondo 深（物理）|a|1|
+flojo / apretado|松的、无力 / 紧的|a|2|El tornillo está flojo.|螺丝松了。
+débil|虚弱的|a|0|
+prudente|谨慎的；prudencia 谨慎|a|0|
+concreto|具体的；en concreto 具体来说|a|0|
+cálido / fresco|温暖 / 凉爽|a|0|
+liso|光滑的|a|0|
+ambos|两者都 both|a|1|Ambos colores están disponibles.|两种颜色都有货。
+complejo|复杂的|a|0|
+especial / espacial|特别的 / 太空的|a|0|
+asombroso|惊人的|a|1|
+disponible|可用的、有空的、有货的|a|2|Está disponible en tres colores.|有三种颜色可选。
+sano|健康的；salud 健康|a|0|
+capaz|能够的|a|0|
+lugar|地方 place|n|2|Es un lugar tranquilo.|这是个安静的地方。
+sitio|地方、位置|n|0|
+cantidad|数量（写了 3 次）|n|2|¿Qué cantidad necesitas?|你需要多少数量？
+riesgo|风险|n|1|
+manera|方式|n|0|
+avería|故障（写了 6 次！）|d|2|El coche tiene una avería.|车出故障了。
+prenda|（一件）衣物|n|2|
+obra|工程、作品；obras 施工；obrero 工人|n|1|Calle cortada por obras.|道路施工封闭。
+pieza|零件、一件|n|0|
+prioridad|优先|n|0|
+fila / columna|一行（横）/ 一列（纵）|n|0|
+requisito|要求、条件|n|0|
+ley|法律（笔记写成 lay）|n|0|
+borde|边缘|n|1|
+tamaño / talla|尺寸（物品）/ 尺码（服装）|n|0|
+suelo|地面（写了 4 次）|n|2|El suelo está mojado.|地面是湿的。
+piedra|石头|n|1|
+taller|修车厂、作坊|d|1|
+golpe|撞击|n|1|
+razón|理由；理智|n|0|
+espejo|镜子|n|1|
+regla|规则；尺子|n|1|
+caja|盒子|n|0|
+cartel|告示牌、海报|n|2|
+cadena|链条；连锁（写了 5 次）|n|2|Una cadena de tiendas.|连锁店。
+nivel|水平、级别|n|1|
+auxilio / socorro|救助|n|1|
+basura|垃圾；comida basura 垃圾食品|n|1|
+gota|滴|n|1|
+jornada|工作日；一天|n|1|
+tarea|任务|n|1|
+esfuerzo|努力|n|0|
+depósito|油箱、储罐；押金|n|0|
+ventaja|优势|n|0|
+recurso|资源|n|0|
+gafas|眼镜|n|1|
+diversión|娱乐|n|1|
+consejo|建议|n|1|
+estructura|结构|n|0|
+obstáculo|障碍物（写了 4 次）|d|1|
+señal|信号、标志|n|0|
+calzado|鞋类（≠calzada 车道）|n|0|
+cuerpo|身体|b|1|
+cansado|累；fatiga 疲劳|b|1|
+calor / frío|热 / 冷（tener calor）|b|0|
+hambre / sed|饿 / 渴（tener hambre）|b|0|
+sueño|困；梦|b|0|
+dolor|疼痛；doler 疼；dolencia 小病|b|0|
+nervioso / relajado|紧张 / 放松|b|0|
+estrés|压力|b|0|
+vértigo / mareo|眩晕 / 晕车晕船|b|0|
+ansiedad|焦虑|b|0|
+médico|医生|b|1|
+brazo|手臂；abrazo 拥抱|b|2|
+hueso|骨头|b|1|
+corazón|心脏；todo corazón 全心全意|b|2|
+hombro|肩|b|0|
+espalda|背|b|0|
+cuello|脖子；cabeza 头|b|0|
+dedo|手指：pulgar 拇、índice 食、corazón 中、anular 无名、meñique 小|b|0|
+nariz / oído / boca|鼻 / 耳 / 嘴|b|0|
+oreja|耳朵（外耳）；auricular 来自拉丁语 auris|b|0|
+ácido / dulce / amargo|酸 / 甜 / 苦|f|0|
+picante / salado / sabroso|辣 / 咸 / 鲜美|f|0|
+grasiento|油腻的；grasa 油脂|f|0|
+tomate / patata|西红柿 / 土豆|f|0|
+cebolla / ajo / jengibre|洋葱 / 大蒜 / 姜|f|0|
+zanahoria / rábano|胡萝卜 / 萝卜|f|0|
+lechuga / repollo|生菜 / 卷心菜|f|0|
+coliflor / brócoli|花椰菜 / 西兰花|f|0|
+berenjena / pepino|茄子 / 黄瓜|f|0|
+calabaza / calabacín|南瓜 / 西葫芦|f|0|
+champiñón / rúcula|蘑菇 / 芝麻菜|f|0|
+pimiento / pimienta|彩椒 / 胡椒|f|0|
+cilantro / aguacate|香菜 / 牛油果|f|0|
+mango / piña|芒果 / 菠萝|f|0|
+limón / lima|柠檬 / 青柠|f|0|
+naranja / mandarina|橙子 / 橘子|f|0|
+manzana / pera / plátano|苹果 / 梨 / 香蕉|f|0|
+azúcar / sal|糖 / 盐|f|0|
+aceite / vinagre / miel|油 / 醋 / 蜂蜜|f|0|
+salsa de soja|酱油|f|0|
+nata / desnatado|奶油 / 脱脂的|f|0|
+zumo|果汁|f|0|
+galleta|饼干|f|0|
+marisco|海鲜|f|0|
+velocidad|速度|d|0|
+volante|方向盘|d|2|
+semáforo|红绿灯|d|1|
+deslumbrar|使目眩；iluminar 照明|d|1|
+autopista / autovía|高速公路|d|0|
+carretera|公路|d|0|
+acera / calzada / arcén|人行道 / 车道 / 路肩|d|1|
+parar|停；parada 车站|d|1|
+cuidado|小心；cuidar 照顾|d|0|
+circular|通行、行驶|d|0|
+casco|头盔|d|0|
+gasolina / gasolinera|汽油 / 加油站；gasoil 柴油|d|0|
+peatón|行人|d|0|
+glorieta / rotonda|环岛|d|0|
+cinturón de seguridad|安全带|d|1|
+faros|车前大灯（路灯是 farolas）|d|0|
+carril contrario|对向车道|d|1|
+girar|转动、拐弯|d|2|Gira a la izquierda en el semáforo.|在红绿灯左转。
+luces de carretera|远光灯（= luces de largo alcance）|d|0|
+luces de cruce|近光灯（= luces de corto alcance）|d|0|
+luces de freno|刹车灯|d|0|
+intermitente|转向灯（= luces de giro）|d|0|
+luces de emergencia|双闪；luces de posición 示宽灯|d|0|
+acelerador|油门|d|1|
+embrague|离合器|d|0|
+marcha|档位；marchas cortas 低档；reducir marcha 降档|d|0|
+marcha atrás|倒车|d|0|
+cuesta|坡；pendiente 坡度|d|0|
+freno de mano|手刹；= freno de estacionamiento|d|0|
+llanta / neumático / rueda|轮毂 / 轮胎 / 车轮|d|1|
+chasis|底盘|d|0|
+copiloto|副驾驶|d|0|
+claxon|喇叭；= bocina|d|0|
+parabrisas|前挡风玻璃；limpiaparabrisas 雨刮|d|1|
+retrovisor|后视镜（写了 3 次）|d|2|
+plaza de aparcamiento|停车位|d|0|
+matrícula|车牌；登记|d|0|
+puente|桥（写了 3 次）|d|1|
+carril / vía|车道 / 道路|d|0|
+tramo|路段|d|1|
+ceda el paso|让行|d|1|
+puesto de peaje|收费站|d|0|
+atasco|堵车|d|1|
+maniobra|操作、调车|d|0|
+charco|水坑|d|0|
+bajarse / subirse del coche|下车 / 上车|d|0|
+retención infantil|儿童安全座椅|d|0|
+combustible|燃料；echar combustible 加油|d|0|
+ángulo|角|s|0|
+altura / largo / ancho / grosor|高度 / 长度 / 宽度 / 厚度|s|0|
+cuadrado|正方形|s|2|
+triángulo / rectángulo / círculo|三角形 / 长方形 / 圆|s|0|
+pentágono / hexágono / óvalo|五边形 / 六边形 / 椭圆|s|0|
+cono|圆锥|s|0|
+suma / resta|加 / 减|s|0|
+multiplicar / dividir|乘 / 除|s|0|
+por ciento|百分之…（un 10 por ciento）|s|0|
+gramo / kilo|克 / 公斤；miligramo 毫克|s|0|
+pulgada|英寸；pulgar 大拇指|s|1|
+tonelada|吨|s|0|
+grado|度；程度|s|0|
+par / impar|偶数 / 奇数；pareja 一对|s|0|
+segundo|秒；第二|s|0|
+viento|风；ventilación 通风|e|1|
+amanecer / anochecer|天亮 / 天黑；atardecer 傍晚|e|0|
+madrugada|凌晨（写了 3 次）|e|1|
+niebla / nieve / lluvia|雾 / 雪 / 雨|e|0|
+clima / tiempo|气候 / 天气|e|0|
+puesta de sol / salida de sol|日落 / 日出|e|0|
+humo / fuego / ceniza|烟 / 火 / 灰|e|0|
+entorno / medioambiente|环境 / 自然环境；ambiente 氛围|e|1|
+bosque / árbol / rama|森林 / 树 / 树枝|e|0|
+nube|云|e|0|
+barro / arena / tierra|泥 / 沙 / 土|e|0|
+montaña / isla|山 / 岛|e|0|
+relámpago|闪电|e|0|
+rendimiento y autonomía|性能与续航|t|2|Destaca por su rendimiento y autonomía.|它以性能和续航出众。
+prestaciones|功能、性能 features|t|2|Muchas prestaciones a un precio razonable.|合理价格，功能丰富。
+nitidez|清晰度；nítido 清晰的|t|2|Llamadas con gran nitidez.|通话非常清晰。
+estuche|（耳机）充电盒|t|2|Guarda los auriculares en el estuche.|把耳机收进充电盒。
+acabados|表面工艺、做工|t|2|Unos acabados de alta calidad.|高品质的做工。
+auriculares|耳机；acústica 声学|t|1|
+inalámbrico|无线的|t|1|Auriculares inalámbricos.|无线耳机。
+aparato|设备、装置|t|2|
+dispositivo|设备、装置 device|t|1|Compatible con cualquier dispositivo.|兼容任何设备。
+ruido de fondo|背景噪音；fondo 底部、背景|t|1|Reduce el ruido de fondo.|降低背景噪音。
+encaje|贴合度 fit|t|1|Un encaje perfecto en la oreja.|完美贴合耳朵。
+pantalla|屏幕|t|0|
+mejora|改进；硬件升级|t|1|
+segundo plano|后台|t|1|
+capacidad|容量|t|0|
+repuesto|备件、配件|t|1|
+funda|保护壳、保护套|t|1|
+cargador|充电器|t|0|
+altavoz|扬声器|t|0|
+cuenta|账户；contar con 拥有|t|1|
+bisagra|铰链（折叠屏）|t|0|
+devolución|退货|t|0|
+decibelio|分贝|t|0|
+relación de aspecto|屏幕比例|t|1|
+enfoque / desenfoque|对焦 / 虚焦|t|1|
+profundidad de campo|景深|t|0|
+diseño|设计|t|0|
+teclado|键盘；tecla 键；ratón 鼠标|t|0|
+interruptor|开关|t|0|
+reloj / esfera|手表 / 表盘|t|0|
+pulsera|手环|t|0|
+soporte|支架；支持|t|0|`;
+const FAM=[
+["-poner 放","poner 放 → imponer 强加 · proponer 提议 · posponer 推迟 · exponer 暴露、展出 · componer 组成 · reponer 补充 · suponer 假设 · disponer 安排 · deponer 解除","Propongo posponer la reunión. 我提议推迟会议。"],
+["-tener 握住","tener 有 → retener 扣住 · detener 停住 · sostener 支撑 · obtener 获得 · contener 包含","Sostén el móvil y detén el vídeo. 拿着手机，暂停视频。"],
+["-traer 拉","traer 带来 → distraer 使分心 · atraer 吸引","El diseño atrae, pero no distrae. 设计吸引人，但不分散注意力。"],
+["ver / venir","ver 看 → prever 预见 · imprevisto 意外的 · revisar 检查｜venir 来 → prevenir 预防","Lo imprevisto no se puede prever. 意外无法预见。"],
+["seguir / pedir","seguir 跟随 → conseguir 做到 · seguido 连续的｜pedir 要 → impedir 阻止 · pedido 订单","Seguimos hasta conseguirlo. 我们坚持到成功。"],
+["cargar 装","cargar 充电、装 → descargar 卸、下载 · encargar 委托、订购 · cargador 充电器 · estar a cargo de 负责",""],
+["des- 反向","aparecer→desaparecer · acelerar→desacelerar · cargar→descargar · pegar→despegar · gastar→desgastar · enfoque→desenfoque · plegar→desplegar · cubrir→descubrir · orientación→desorientación · nata→desnatado",""],
+["re- 再、回","reconocer 认出 · recorrer 走遍 · recuperar 恢复 · rellenar 再装满 · reponer 补充 · retroceder 后退 · recoger 收回 · retorcer 拧",""],
+["in- / im- 不","cómodo→incómodo · quieto→inquieto · evitable→inevitable · par→impar · pensable→impensable · esperado→inesperado · previsto→imprevisto · alámbrico→inalámbrico（alambre 电线）",""],
+["-ecer 变成…","amanecer 天亮 · anochecer 天黑 · atardecer 傍晚 · humedecer 弄湿 · oscurecer 变暗 · aparecer 出现 · crecer 生长 · ofrecer 提供",""],
+["-ble 可…的","evitable · plegable 可折叠 · disponible 可用 · aconsejable 明智 · alcanzable 可达到 · indudable 无疑 · combustible 可燃",""],
+["-dor / -tor 工具·人","cargador 充电器 · despertador 闹钟 · acelerador 油门 · repartidor 配送员 · encendedor 打火机 · mostrador 柜台 · radiador 暖气片 · interruptor 开关 · grabadora 录音机",""],
+["-ería 店·地方","librería 书店 · panadería 面包店 · barbería 理发店 · carrocería 车身 · ingeniería 工程",""],
+["luz 光","luz 光 · lumbre 火 · alumbrado 照明 · iluminar 照亮 · deslumbrar 使目眩 · dar a luz 生孩子",""],
+["pegar 粘","pegar 粘 · despegar 揭下、起飞 · pegatina 贴纸 · pegamento 胶水 · pegado 紧贴的 · pegajoso 黏的",""],
+["mar 海","mar 海 · marisco 海鲜 · mareo 晕船/晕车 · marea 潮汐",""],
+["obra 工","obra 工程、作品 · obras 施工 · obrero 工人 · obrar 做",""],
+["alcanzar 够到","alcanzar 达到 · alcance 范围 · corto/largo alcance 近/远距离 · inalcanzable 够不着的",""],
+["plegar 折","plegar 折叠 · desplegar 展开 · plegable 可折叠的",""]];
+const CONF=[
+["quedar ≠ quitar","quedar 留下、剩下；quitar 拿走。Queda una pieza. 剩一个零件 ／ Quita la pieza. 拿掉零件。"],
+["parecer · aparecer · parecido","parecer 看起来像；aparecer 出现；parecido 相似的。Parece nuevo. ／ Aparece un aviso. ／ Son parecidos."],
+["coger · recoger · escoger","coger 抓、搭；recoger 捡起、取货；escoger 挑选。"],
+["obligar ≠ obligación","obligar 是「强迫」（动词），obligación 才是「义务、责任」。"],
+["ahorrar ≠ ahora","ahorrar 节省（两个 r）；ahora 现在。"],
+["aún ≠ aun","aún＝仍然、更（todavía）；aun＝甚至（incluso）。"],
+["calzado ≠ calzada","calzado 鞋子；calzada 车行道。"],
+["llano ≠ lleno","llano 平坦的；lleno 满的。"],
+["espirar ≠ expirar","espirar 呼气；expirar 到期、去世。"],
+["echar · tirar · lanzar · arrojar · soltar","echar 扔、倒、加；tirar 扔、拉；lanzar 抛、发布；arrojar 用力扔；soltar 松手。"],
+["resbalar · deslizar · patinar · derrapar","resbalar（人）滑倒；deslizar 滑动（手指、屏幕）；patinar 打滑、滑冰；derrapar（车）侧滑。"],
+["comprobar · revisar · controlar","comprobar 核实是否正确；revisar 检查、检修；controlar 控制、监控。"],
+["tamaño ≠ talla","tamaño 物品尺寸；talla 衣服鞋子尺码。"],
+["profundo · hondo","profundo 深（也可抽象：深刻）；hondo 深（多指物理）。"],
+["llanta · neumático · rueda","llanta 轮毂；neumático 轮胎；rueda 整个车轮。"],
+["actual ≠ actually","actual＝当前的；英语 actually＝en realidad / de hecho。"],
+["trasladar ≠ traducir","trasladar 搬迁、转移；traducir 才是翻译。"],
+["todo el mundo","＝所有人；「全世界」是 el mundo entero。"],
+["sin embargo · a pesar de","sin embargo 然而（独立成句）；a pesar de 尽管（+名词/que）。"],
+["faros ≠ farolas","faros 车前大灯；farolas 路灯。"],
+["prestar · prestaciones","prestar 借出、给予；prestaciones 产品功能、性能。"]];
+const FIX=["faros 是车前大灯，路灯是 farolas","trasladar = 搬迁/转移；翻译是 traducir","cedro 是雪松，猪是 cerdo；猪油是 manteca de cerdo","lay → ley 法律","gravel 是英语，砾石是 grava","en concreto = 具体来说（不是「总而言之」）","sin embargo de → a pesar de（尽管）","puesta de sol = 日落，salida de sol = 日出","caducar = 过期（不是损坏）","resaltar = 突出、显眼","fallir → fallar","rueda = 车轮，轮胎是 neumático","barba = 胡子，下巴是 barbilla","o sino → o si no（否则）","ahorra → ahorrar（原形）","auris 是拉丁词根，西语耳朵是 oreja / oído"];
+
+const META=`aunque|conj.|although; even though
+a pesar de|prep.|despite; in spite of
+sin embargo|adv.|however
+quizá(s)|adv.|maybe; perhaps
+en vez de|prep.|instead of||1
+a través de|prep.|through; by means of
+mediante / por medio de|prep.|by means of; via||2
+cualquier|adj.|any
+tener en cuenta|phr.|to take into account
+hacer que|phr.|to make (sb/sth do)
+sobre todo|adv.|above all; especially
+o sea|phr.|in other words
+es decir|phr.|that is to say
+de hecho|adv.|in fact
+por lo tanto|conj.|therefore
+por ese motivo|phr.|for that reason
+el motivo es que|phr.|the reason is that
+por motivos de|prep.|for reasons of
+por el contrario|adv.|on the contrary
+en cambio|adv.|on the other hand
+mientras|conj.|while
+a no ser que|conj.|unless
+salvo|prep.|except
+menos|adv.|except; less
+o si no|conj.|otherwise
+desde … hasta …|prep.|from … to …
+tan pronto como sea posible|phr.|as soon as possible
+a más tardar|adv.|at the latest
+en la medida de lo posible|phr.|as far as possible
+si fuera necesario|phr.|if necessary
+de esta forma|adv.|this way
+de repente|adv.|suddenly
+tiene que ver con|phr.|has to do with
+en cuanto a|prep.|as for; regarding
+la mayoría de|phr.|most of
+la realidad es que|phr.|the reality is that
+cada cierto tiempo|adv.|every so often
+tanto de día como de noche|phr.|both day and night
+lo mires por donde lo mires|phr.|whichever way you look at it
+a partir de|prep.|from … on
+estar al tanto de|phr.|to be up to date with||1
+se trata de|phr.|it's about; it's a matter of
+hacer falta|phr.|to be needed|falta n.f. 也指「错误、缺席」(falta de ortografía 拼写错误)|2
+puede ser que|phr.|it may be that
+llevar a cabo|phr.|to carry out||1
+hacer caso a|phr.|to pay attention to; obey
+dejar de + inf.|phr.|to stop doing
+todo el mundo|phr.|everybody
+vivir el momento|phr.|to live in the moment
+algo / alguien|pron.|something / someone
+a veces|adv.|sometimes
+todavía|adv.|still; yet
+aún / aun|adv.|still; even more / even|aún más 更加|1
+así|adv.|like this; so
+apenas|adv.|barely; hardly||1
+nunca|adv.|never
+tampoco|adv.|neither; not either
+durante|prep.|during
+alrededor (de)|adv.|around; about
+hacia|prep.|towards
+encima / debajo|adv.|on top / underneath
+delante / detrás|adv.|in front / behind
+dentro / fuera|adv.|inside / outside
+arriba / abajo|adv.|up / down
+lejos / cerca|adv.|far / near
+mano a mano|phr.|side by side; one-on-one|更常见的意思是「并肩、携手」
+fuera de serie|phr.|outstanding|对比 de serie＝标配
+sin precedentes|phr.|unprecedented
+dar a luz|phr.|to give birth
+quedar|v.|to remain; to be left; to meet
+quitar|v.|to remove; take off
+conseguir|v.|to get; achieve; manage to
+lograr|v.|to achieve; manage||2
+alcanzar|v.|to reach; achieve
+seguir|v.|to follow; continue
+obligar|v.|to force; oblige
+evitar|v.|to avoid
+prevenir|v.|to prevent
+prever|v.|to foresee
+negar|v.|to deny; refuse
+reconocer|v.|to recognize; admit
+conocer|v.|to know (people, places)|conocimiento n.m. 知识
+proponer|v.|to propose
+imponer|v.|to impose
+posponer|v.|to postpone
+exponer|v.|to expose; exhibit
+componer|v.|to compose; make up||1
+mostrar|v.|to show
+influir|v.|to influence
+respirar|v.|to breathe
+tratar|v.|to treat; deal with
+perjudicar|v.|to harm
+autorizar|v.|to authorize
+estornudar|v.|to sneeze
+mezclar|v.|to mix
+soplar|v.|to blow
+coger|v.|to take; catch|在西班牙非常常用：coger el autobús 坐公交、coger el móvil 接电话
+recoger|v.|to pick up; collect
+escoger|v.|to choose; pick
+elegir|v.|to choose; elect
+entregar|v.|to deliver; hand over|也有「投降」entregarse|2
+repartir|v.|to distribute; deliver
+saltar|v.|to jump
+avisar|v.|to notify; warn
+advertir|v.|to warn; notice||2
+indicar|v.|to indicate
+destacar|v.|to stand out; highlight|你一共写了 7 次！destacado adj. 出色的|2
+ceder|v.|to yield; give way
+respetar|v.|to respect
+fijar|v.|to fix; set
+dibujar|v.|to draw
+pintar|v.|to paint
+aparecer / desaparecer|v.|to appear / disappear
+parecer|v.|to seem; look like
+pisar|v.|to step on
+soltar|v.|to release; let go||1
+echar|v.|to throw; pour; put in
+tirar|v.|to throw; pull; throw away
+lanzar|v.|to throw; launch
+arrojar|v.|to hurl
+apagar / encender|v.|to turn off / turn on
+arrancar|v.|to start (engine); pull out
+acabar|v.|to finish|acabado n.m. 表面工艺
+empezar / comenzar|v.|to begin
+distraer|v.|to distract
+equivocarse|v.|to make a mistake
+colocar|v.|to place
+apartar|v.|to move aside
+colaborar|v.|to collaborate
+estropear|v.|to damage; break
+expulsar|v.|to expel; emit
+emitir|v.|to emit
+asegurar(se) de que|v.|to make sure that
+garantizar|v.|to guarantee|garantir 也存在但很少用，统一记 garantizar|1
+proteger|v.|to protect
+atender|v.|to attend to; serve
+confiar|v.|to trust|confianza n.f. 信任、自信|1
+sujetar|v.|to hold; fasten
+abrochar|v.|to fasten; buckle
+cumplir|v.|to fulfil; turn (age)|cumplir un sueño 梦想成真
+arrastrar|v.|to drag||2
+empujar|v.|to push
+estorbar|v.|to get in the way
+molestar|v.|to bother
+medir|v.|to measure|medida n.f. 尺寸、措施（不是"方式"）|1
+encargar|v.|to order; entrust; be in charge|你写了 4 次|1
+soler|v.|to usually (do)
+fallar|v.|to fail
+dejar|v.|to leave; let
+bloquear|v.|to block; lock|desbloquear 解锁
+parpadear|v.|to blink; flash
+chocar|v.|to crash
+calentar / enfriar|v.|to heat / cool
+pegar|v.|to stick; hit
+descubrir / cubrir|v.|to discover / cover
+rodar|v.|to roll; to film
+agarrar|v.|to grab
+eliminar|v.|to eliminate; delete
+fabricar|v.|to manufacture
+formar|v.|to form
+gastar|v.|to spend; use up
+patinar|v.|to skate; skid
+resbalar|v.|to slip
+deslizar|v.|to slide; swipe
+derrapar|v.|to skid
+vibrar|v.|to vibrate||1
+comprobar|v.|to check; verify|probar＝试、尝、试用；comprobar＝核实对不对|2
+revisar|v.|to check; review|revisión n.f. 检查、保养|1
+controlar|v.|to control; monitor
+equilibrar|v.|to balance|mantener el equilibrio 保持平衡
+perder / ganar|v.|to lose / win; earn
+cortar|v.|to cut
+apretar / aflojar|v.|to tighten; press / loosen
+conservar|v.|to keep; preserve|手机上「保存」文件用 guardar|2
+esquivar|v.|to dodge
+regular|v.|to regulate; adjust
+sobrevivir|v.|to survive
+arreglar|v.|to fix; arrange
+instalar|v.|to install|desinstalar 卸载
+pedir|v.|to ask for; order
+impedir|v.|to prevent; stop
+superar|v.|to exceed; overcome
+provocar|v.|to cause; provoke
+enganchar|v.|to hook; get hooked|也指「（剧、书）让人上瘾」|1
+torcer|v.|to twist; turn
+suceder|v.|to happen
+caer|v.|to fall
+quemar|v.|to burn
+arder|v.|to burn; blaze
+caducar|v.|to expire
+llenar / rellenar|v.|to fill / refill
+rozar|v.|to rub; graze
+doblar|v.|to fold; turn
+apoyar|v.|to lean; support
+relajar|v.|to relax
+colgar|v.|to hang; hang up
+inclinar|v.|to tilt
+explotar|v.|to explode; exploit
+contaminar|v.|to pollute
+montar|v.|to ride; assemble|montaje n.m. 组装；剪辑
+invadir|v.|to invade
+adelantar|v.|to overtake; bring forward
+recordar|v.|to remember; remind|recuerdo n.m. 回忆、纪念品；recordatorio n.m. 提醒|1
+aconsejar|v.|to advise
+apuntar|v.|to aim; note down|apunte n.m. 笔记
+curar|v.|to cure
+herir|v.|to wound
+trasladar|v.|to move; transfer|不是 translate！翻译＝traducir
+acampar|v.|to camp
+guiar|v.|to guide
+permitir|v.|to allow
+aprovechar|v.|to make the most of|sacar partido 同义|1
+destinar|v.|to allocate; assign
+sacar|v.|to take out; get|sacar las mejores notas 考最高分；sacar una foto 拍照|2
+cometer|v.|to commit
+aumentar / disminuir|v.|to increase / decrease|aumentar 增加数量；añadir 添加东西|2
+detener|v.|to stop; arrest
+desplazar(se)|v.|to move; shift
+suponer|v.|to suppose; involve
+retroceder|v.|to go back
+sobrepasar|v.|to exceed
+acelerar / desacelerar|v.|to accelerate / slow down
+frenar|v.|to brake
+retener|v.|to retain
+surgir|v.|to arise
+desviar|v.|to divert
+atrapar|v.|to trap; catch; hook|te atrapa＝让你着迷、引人入胜（写了 4 次）|2
+preparar|v.|to prepare
+agitar|v.|to shake; wave
+dudar|v.|to doubt
+socorrer|v.|to help; rescue
+tapar|v.|to cover
+crear|v.|to create
+enviar|v.|to send|envío n.m. 寄送、发货
+meter(se)|v.|to put in / get in
+acostumbrarse|v.|to get used to
+levantar|v.|to lift
+convertir|v.|to convert
+empañar|v.|to fog up; tarnish
+intentar|v.|to try
+volcar|v.|to overturn; spill
+ampliar|v.|to enlarge; expand
+contar|v.|to count; tell
+obedecer|v.|to obey
+borrar|v.|to erase; delete
+recorrer|v.|to travel through
+madrugar|v.|to get up early
+descansar|v.|to rest
+pesar|v.|to weigh
+enseñar / aprender|v.|to teach; show / learn
+oír|v.|to hear
+calmar|v.|to calm
+digerir|v.|to digest
+encontrar|v.|to find
+valorar|v.|to value; assess
+huir|v.|to flee
+salvar|v.|to save; rescue|salvo：prep. 除了 / adj. 安全的（sano y salvo 平安无事）|1
+asustar|v.|to scare
+sudar|v.|to sweat
+tumbarse|v.|to lie down
+vomitar|v.|to vomit
+clavar|v.|to nail
+empeorar|v.|to worsen
+depositar|v.|to deposit
+avanzar|v.|to advance
+procurar|v.|to try to; make sure
+golpear|v.|to hit
+vigilar|v.|to watch; guard
+ahorrar|v.|to save (money, battery)
+destruir|v.|to destroy
+emplear|v.|to use; employ
+luchar|v.|to fight
+matricular|v.|to register; enrol
+compartir|v.|to share
+alquilar|v.|to rent
+recuperar|v.|to recover|recobrar 同义
+desplegar / plegar|v.|to unfold / fold
+divertirse|v.|to have fun
+disfrutar|v.|to enjoy
+navegar|v.|to sail; browse
+despertar|v.|to wake up
+arañar|v.|to scratch||1
+sumergir|v.|to submerge; immerse||2
+ajustar|v.|to adjust; fit|ajuste n.m. 设置、调整
+sostener|v.|to hold; support
+incluir|v.|to include
+reír / sonreír|v.|to laugh / smile
+llorar|v.|to cry
+crecer|v.|to grow
+atraer|v.|to attract
+grabar|v.|to record|grabadora n.f. 录音机
+acceder|v.|to access; agree||1
+encuadrar|v.|to frame|encuadre n.m. 取景、构图|2
+ofrecer|v.|to offer
+integrar|v.|to integrate||1
+sugerir|v.|to suggest|sugerencia n.f. 建议|2
+añadir|v.|to add
+agotar|v.|to use up; sell out
+ubicar|v.|to locate
+ocultar|v.|to hide|oculto adj. 隐藏的（Excel 里的"隐藏"）
+exigir|v.|to demand
+expresar|v.|to express
+proporcionar|v.|to provide
+enlazar|v.|to link; pair||2
+asentir|v.|to nod; agree
+cargar|v.|to charge; load
+preocuparse|v.|to worry
+entrenar|v.|to train
+actualizar|v.|to update
+disponer|v.|to arrange; have (disponer de)|disposición n.f.；disponibilidad n.f. 可用性、库存|2
+prestar|v.|to lend
+lesionar|v.|to injure
+rodear|v.|to surround
+invertir|v.|to invest
+andar / caminar|v.|to walk
+reponer|v.|to replace; restock
+helar / congelar|v.|to freeze
+atropellar|v.|to run over
+distinto|adj.|different; distinct|不是 distancia（距离），也不是 destino（目的地）|2
+idéntico|adj.|identical
+adecuado|adj.|suitable; appropriate
+apropiado|adj.|appropriate
+cómodo / incómodo|adj.|comfortable / uncomfortable
+ligero / pesado|adj.|light / heavy
+corto / largo|adj.|short / long
+lento / rápido|adj.|slow / fast
+quieto / inquieto|adj.|still / restless
+tranquilo|adj.|calm
+recto / curvo|adj.|straight / curved
+abierto / cerrado|adj.|open / closed
+triste|adj.|sad
+peligroso|adj.|dangerous
+delgado / gordo|adj.|thin / fat||1
+falso|adj.|false; fake
+suave / duro|adj.|soft / hard
+intenso|adj.|intense
+húmedo / seco|adj.|wet; humid / dry|humedad n.f. 湿度
+grueso / fino|adj.|thick / thin
+parecido|adj.|similar
+lateral|adj.|side; lateral
+ordenado|adj.|tidy
+frágil|adj.|fragile
+brusco|adj.|sudden; abrupt
+inesperado|adj.|unexpected
+grave|adj.|serious
+útil|adj.|useful|usar v. 使用
+trasero|adj.|rear
+propio|adj.|own
+llano|adj.|flat
+oscuro / claro|adj.|dark / light
+provisional|adj.|temporary
+moderado|adj.|moderate
+bastante|adv.|quite; enough
+estrecho|adj.|narrow; tight
+vacío / lleno|adj.|empty / full|vaciar v. 倒空；repleto adj. 塞满的
+deslizante|adj.|slippery
+anterior / posterior|adj.|previous / later; rear|posterior 也指「后部的」：cámara posterior 后置摄像头|2
+reciente|adj.|recent
+normal / anormal|adj.|normal / abnormal
+próximo|adj.|next; near
+único|adj.|only; unique
+imprescindible|adj.|essential|prescindible 可有可无；prescindir de 不需要
+sencillo|adj.|simple
+espeso|adj.|thick (liquid)
+amplio|adj.|wide; spacious
+actual|adj.|current
+común|adj.|common
+profundo|adj.|deep
+flojo / apretado|adj.|loose; weak / tight
+débil|adj.|weak
+prudente|adj.|prudent; careful
+concreto|adj.|specific
+cálido / fresco|adj.|warm / cool
+liso|adj.|smooth
+ambos|adj.|both
+complejo|adj.|complex
+especial / espacial|adj.|special / space
+asombroso|adj.|amazing|来自 sombra 阴影 → asombrar 使吃惊
+disponible|adj.|available
+sano|adj.|healthy
+capaz|adj.|capable
+lugar|n.m.|place
+sitio|n.m.|place; spot
+cantidad|n.f.|quantity
+riesgo|n.m.|risk
+manera|n.f.|way; manner
+avería|n.f.|breakdown; fault
+prenda|n.f.|garment
+obra|n.f.|work; construction|obra maestra 杰作
+pieza|n.f.|piece; part
+prioridad|n.f.|priority
+fila / columna|n.f.|row / column
+requisito|n.m.|requirement
+ley|n.f.|law
+borde|n.m.|edge
+tamaño / talla|n.m. / n.f.|size / clothing size
+suelo|n.m.|floor; ground
+piedra|n.f.|stone
+taller|n.m.|workshop; garage
+golpe|n.m.|blow; knock
+razón|n.f.|reason
+espejo|n.m.|mirror
+regla|n.f.|rule; ruler
+caja|n.f.|box
+cartel|n.m.|sign; poster
+cadena|n.f.|chain
+nivel|n.m.|level
+auxilio / socorro|n.m.|help; aid
+basura|n.f.|rubbish
+gota|n.f.|drop
+jornada|n.f.|working day; day||2
+tarea|n.f.|task||2
+esfuerzo|n.m.|effort|refuerzo n.m. 加固、增强|2
+depósito|n.m.|tank; deposit
+ventaja|n.f.|advantage
+recurso|n.m.|resource
+gafas|n.f.pl.|glasses
+diversión|n.f.|fun
+consejo|n.m.|advice
+estructura|n.f.|structure
+obstáculo|n.m.|obstacle
+señal|n.f.|sign; signal
+calzado|n.m.|footwear
+cuerpo|n.m.|body
+cansado|adj.|tired
+calor / frío|n.m.|heat / cold
+hambre / sed|n.f.|hunger / thirst
+sueño|n.m.|sleepiness; dream|soñar v. 做梦；cumplir un sueño 梦想成真|1
+dolor|n.m.|pain|pena n.f. 遗憾、悲伤
+nervioso / relajado|adj.|nervous / relaxed
+estrés|n.m.|stress
+vértigo / mareo|n.m.|vertigo / dizziness
+ansiedad|n.f.|anxiety
+médico|n.m.|doctor
+brazo|n.m.|arm
+hueso|n.m.|bone
+corazón|n.m.|heart
+hombro|n.m.|shoulder
+espalda|n.f.|back
+cuello|n.m.|neck
+dedo|n.m.|finger; toe
+nariz / oído / boca|n.|nose / ear / mouth
+oreja|n.f.|ear (outer)
+ácido / dulce / amargo|adj.|sour / sweet / bitter
+picante / salado / sabroso|adj.|spicy / salty / tasty
+grasiento|adj.|greasy
+tomate / patata|n.|tomato / potato
+cebolla / ajo / jengibre|n.|onion / garlic / ginger
+zanahoria / rábano|n.|carrot / radish
+lechuga / repollo|n.|lettuce / cabbage
+coliflor / brócoli|n.|cauliflower / broccoli
+berenjena / pepino|n.|aubergine / cucumber
+calabaza / calabacín|n.|pumpkin / courgette
+champiñón / rúcula|n.|mushroom / rocket
+pimiento / pimienta|n.|pepper (veg) / pepper (spice)
+cilantro / aguacate|n.m.|coriander / avocado
+mango / piña|n.|mango / pineapple
+limón / lima|n.|lemon / lime
+naranja / mandarina|n.f.|orange / tangerine
+manzana / pera / plátano|n.|apple / pear / banana
+azúcar / sal|n.|sugar / salt
+aceite / vinagre / miel|n.|oil / vinegar / honey
+salsa de soja|n.f.|soy sauce
+nata / desnatado|n.f. / adj.|cream / skimmed
+zumo|n.m.|juice
+galleta|n.f.|biscuit
+marisco|n.m.|seafood
+velocidad|n.f.|speed
+volante|n.m.|steering wheel
+semáforo|n.m.|traffic light
+deslumbrar|v.|to dazzle
+autopista / autovía|n.f.|motorway
+carretera|n.f.|road
+acera / calzada / arcén|n.|pavement / carriageway / hard shoulder
+parar|v.|to stop
+cuidado|n.m.|care; caution|不是 calidad（质量）
+circular|v.|to drive; circulate
+casco|n.m.|helmet
+gasolina / gasolinera|n.f.|petrol / petrol station
+peatón|n.m.|pedestrian
+glorieta / rotonda|n.f.|roundabout
+cinturón de seguridad|n.m.|seat belt
+faros|n.m.pl.|headlights|路灯是 farolas
+carril contrario|n.m.|oncoming lane
+girar|v.|to turn
+luces de carretera|n.f.pl.|high beams
+luces de cruce|n.f.pl.|low beams
+luces de freno|n.f.pl.|brake lights
+intermitente|n.m.|indicator
+luces de emergencia|n.f.pl.|hazard lights
+acelerador|n.m.|accelerator
+embrague|n.m.|clutch
+marcha|n.f.|gear
+marcha atrás|n.f.|reverse gear
+cuesta|n.f.|slope; hill
+freno de mano|n.m.|handbrake
+llanta / neumático / rueda|n.|rim / tyre / wheel||1
+chasis|n.m.|chassis|= bastidor del vehículo
+copiloto|n.m.|co-driver
+claxon|n.m.|horn
+parabrisas|n.m.|windscreen
+retrovisor|n.m.|rear-view mirror
+plaza de aparcamiento|n.f.|parking space
+matrícula|n.f.|number plate
+puente|n.m.|bridge
+carril / vía|n.|lane / road
+tramo|n.m.|stretch; section
+ceda el paso|phr.|give way
+puesto de peaje|n.m.|toll booth
+atasco|n.m.|traffic jam
+maniobra|n.f.|manoeuvre
+charco|n.m.|puddle
+bajarse / subirse del coche|v.|to get out of / into the car|上车更自然的说法是 subirse al coche
+retención infantil|n.f.|child restraint
+combustible|n.m.|fuel
+ángulo|n.m.|angle
+altura / largo / ancho / grosor|n.|height / length / width / thickness|grosor de trazo 笔画粗细
+cuadrado|n.m.|square
+triángulo / rectángulo / círculo|n.m.|triangle / rectangle / circle
+pentágono / hexágono / óvalo|n.m.|pentagon / hexagon / oval
+cono|n.m.|cone
+suma / resta|n.f.|addition / subtraction
+multiplicar / dividir|v.|to multiply / divide|multiplicar 也指「成倍增加」
+por ciento|phr.|per cent
+gramo / kilo|n.m.|gram / kilo
+pulgada|n.f.|inch
+tonelada|n.f.|tonne
+grado|n.m.|degree|¿A cuántos grados estamos? 现在几度？
+par / impar|adj.|even / odd
+segundo|n.m. / adj.|second
+viento|n.m.|wind
+amanecer / anochecer|v. / n.m.|dawn / nightfall
+madrugada|n.f.|early morning
+niebla / nieve / lluvia|n.f.|fog / snow / rain
+clima / tiempo|n.m.|climate / weather
+puesta de sol / salida de sol|n.f.|sunset / sunrise
+humo / fuego / ceniza|n.|smoke / fire / ash
+entorno / medioambiente|n.m.|surroundings / environment
+bosque / árbol / rama|n.|forest / tree / branch
+nube|n.f.|cloud
+barro / arena / tierra|n.|mud / sand / earth
+montaña / isla|n.f.|mountain / island
+relámpago|n.m.|lightning
+rendimiento y autonomía|n.m. / n.f.|performance and battery life
+prestaciones|n.f.pl.|features; performance
+nitidez|n.f.|sharpness; clarity
+estuche|n.m.|(charging) case
+acabados|n.m.pl.|finish (materials)|acabado mate 磨砂表面
+auriculares|n.m.pl.|earphones; headphones|⚠ audífono 在西班牙多指「助听器」，耳机请用 auriculares；头戴式＝auriculares de diadema / cascos
+inalámbrico|adj.|wireless|alámbrico 有线的|2
+aparato|n.m.|device; appliance
+dispositivo|n.m.|device
+ruido de fondo|n.m.|background noise
+encaje|n.m.|fit|encaje 也指「蕾丝」
+pantalla|n.f.|screen|pantalla táctil 触摸屏
+mejora|n.f.|improvement; upgrade
+segundo plano|n.m.|background (apps)
+capacidad|n.f.|capacity
+repuesto|n.m.|spare part
+funda|n.f.|case; cover
+cargador|n.m.|charger
+altavoz|n.m.|speaker
+cuenta|n.f.|account|cuenta con＝拥有、具备（写了 3 次）|2
+bisagra|n.f.|hinge||1
+devolución|n.f.|return; refund
+decibelio|n.m.|decibel
+relación de aspecto|n.f.|aspect ratio
+enfoque / desenfoque|n.m.|focus / blur; bokeh||1
+profundidad de campo|n.f.|depth of field
+diseño|n.m.|design
+teclado|n.m.|keyboard
+interruptor|n.m.|switch
+reloj / esfera|n.m. / n.f.|watch / watch face
+pulsera|n.f.|band; bracelet
+soporte|n.m.|stand; support|deporte n.m. 运动，别混`;
+const RAW2=`cuando mejor te venga|phr.|whenever suits you best|在你最方便的时候（= en el momento más conveniente）|c|1|Llámame cuando mejor te venga.|你方便的时候给我打电话。|
+estés donde estés|phr.|wherever you are|无论你在哪里|c|1|Escucha tu música estés donde estés.|无论身在何处都能听音乐。|
+a juego con|phr.|matching|与…相配（estar a juego con）|c|1|La funda está a juego con el móvil.|保护壳和手机很配。|
+en lugar de|prep.|instead of|而不是（= en vez de）|c|1|Usa el móvil en lugar del mando.|用手机代替遥控器。|
+por si acaso|phr.|just in case|以防万一|c|0|Lleva el cargador por si acaso.|带上充电器以防万一。|
+por si fuera poco|phr.|on top of that|不仅如此、更何况|c|0|Y por si fuera poco, es resistente al agua.|不仅如此，它还防水。|
+al aire libre|phr.|outdoors|在户外|c|0|Ideal para hacer deporte al aire libre.|适合户外运动。|
+con fines de|phr.|for the purpose of|用于…目的；fin n.m. 结束、目的|c|0|||
+en cuestión de|phr.|in a matter of|在（很短时间）之内、只需|c|0|Se carga en cuestión de minutos.|几分钟内就能充好电。|⚠ 笔记写「大约」，准确意思是「在…之内、只需」
+de sobra|phr.|more than enough|绰绰有余|c|0|Tiene batería de sobra para todo el día.|电量撑一整天绰绰有余。|
+como si|conj.|as if|就好像…（+虚拟式）；como si fuera 就好像是|c|1|Suena como si estuvieras en el concierto.|听起来就像在音乐会现场。|
+tal y como|phr.|just as|正如…一样|c|0|||
+de principio a fin|phr.|from start to finish|从头到尾|c|0|||
+a la vez|adv.|at the same time|同时（做…）|c|0|Conecta dos dispositivos a la vez.|同时连接两台设备。|
+al tiempo que|conj.|while; at the same time as|与此同时|c|0|||
+entre sí|phr.|each other|互相|c|0|Los dispositivos se comunican entre sí.|设备之间互相通信。|
+a fecha de|prep.|as of|截至…|c|0|||
+pasar de … a …|phr.|to go from … to …|从…变到…|c|0|||
+no … sino …|conj.|not … but …|不是…而是…；sino que + 从句（≠ si no 否则）|c|1|No es un auricular, sino un estilo de vida.|它不只是耳机，而是一种生活方式。|
+tanto si … como …|conj.|whether … or …|无论是…还是…|c|0|Tanto si corres como si trabajas, suena genial.|无论跑步还是工作，声音都很棒。|
+hacer historia|phr.|to make history|创造历史|c|0|||
+jugar un papel|phr.|to play a role|扮演角色、起作用|c|0|||
+para rematar|phr.|to top it all off|最后锦上添花的是…|c|0|||⚠ 笔记写「最终」，更准确是「锦上添花、最后再加一个」
+deja que|phr.|let (sb do)|让…（+虚拟式，祈使句）|c|1|Deja que la música te envuelva.|让音乐包围你。|
+sacar partido|phr.|to make the most of|充分利用；partido n.m. 比赛、政党|c|2|Saca partido a tu cámara.|充分发挥你的相机。|
+venir bien|phr.|to suit; be handy|对…合适、方便|c|0|¿Te viene bien el lunes?|周一你方便吗？|
+ponerse al día|phr.|to catch up|跟上近况；mantener al día 保持最新|c|0|||
+dar rienda suelta|phr.|to give free rein|放任、尽情发挥（rienda 缰绳）|c|0|||
+viceversa|adv.|vice versa|反之亦然|c|0|||
+casi|adv.|almost|几乎|c|0|||
+recientemente|adv.|recently|最近、不久前|c|0|||
+prácticamente|adv.|practically|几乎、实际上；practicar v. 练习|c|0|||
+tal|adj.|such|这样的、那个|c|0|||
+cierto|adj.|certain; true|确切的；某个（cierto día 某天）|c|0|||
+enfrentar|v.|to face|面对、面临|v|0|||
+nadar|v.|to swim|游泳；natación n.f. 游泳运动|v|0|||
+estrenar|v.|to use for the first time; premiere|首次使用、首发；estreno n.m. 首映、首发|v|1|Hoy estreno mis auriculares.|今天第一次用新耳机。|
+vaciar|v.|to empty|倒空、清空|v|0|||
+sumir|v.|to plunge; immerse|使陷入、使沉浸|v|0|||
+atreverse|v.|to dare|敢于；atrevido adj. 大胆的 bold|v|0|||
+gestionar|v.|to manage; handle|管理、办理；gestionar tareas 处理任务|v|2|Gestiona tus notificaciones desde la app.|在应用里管理通知。|
+ejecutar|v.|to execute; run|执行、运行|v|1|||
+resumir|v.|to summarize|概括（≠ sumir 沉入）|v|1|||
+carecer|v.|to lack|缺少（carecer de）|v|0|||
+embalar|v.|to pack|打包；embalaje n.m. 包装|v|0|||
+cazar|v.|to hunt|捕猎、捕捉|v|0|||
+desbloquear|v.|to unlock|解锁|v|0|Desbloquea el móvil con la cara.|用面部解锁手机。|
+descargar|v.|to download; unload|下载；卸货|v|1|Descarga la app gratis.|免费下载应用。|
+desinstalar|v.|to uninstall|卸载（应用）|v|0|||
+asesorar|v.|to advise|提供咨询|v|0|||
+enchufar|v.|to plug in|插电；enchufe n.m. 插座|v|1|||
+dirigir|v.|to direct; lead|指向、引导、领导；dirigirse a 前往|v|0|||⚠ 笔记写「驾驶」— 驾驶是 conducir，dirigir 是「指挥、引向、领导」
+acudir|v.|to come (to help); go|赶来、前往|v|0|||
+elaborar|v.|to make; produce|制作、加工；elaboración n.f.|v|0|||
+gobernar|v.|to govern|统治、管理；gobierno n.m. 政府|v|0|||
+desarrollar|v.|to develop|发展、开发|v|1|Desarrollamos nuestros propios chips.|我们自研芯片。|
+suministrar|v.|to supply|供应；= abastecer, proveer, aprovisionar|v|0|||
+respaldar|v.|to back; support|支持、背书|v|0|||⚠ 笔记写 backup — 数据备份是 copia de seguridad；respaldar 是「支持、背书」
+alojar|v.|to accommodate|住宿；容纳|v|0|||
+aislar|v.|to isolate; insulate|隔绝|v|0|||
+almacenar|v.|to store|存储；almacenamiento n.m. 存储空间|v|0|||
+plasmar|v.|to capture; express|体现、呈现（把想法变成实物）|v|0|||
+aplicar|v.|to apply|应用、涂抹|v|0|||
+revestir|v.|to coat; cover|覆盖、包覆；vestir 穿衣|v|0|||
+admirar|v.|to admire|欣赏、钦佩；mirar 看|v|0|||
+merecer|v.|to deserve|值得|v|1|Merece la pena.|值得。|
+retocar|v.|to retouch|修饰、修图；tocar 碰、弹奏、打动|v|0|||
+pulsar|v.|to press (button)|按、点击（按钮）|v|0|Pulsa dos veces para pausar.|双击暂停。|
+cobrar|v.|to charge; get paid|收费、收钱（写了 2 次，划粗线）|v|2|¿Cuánto cobran por el envío?|运费收多少？|
+apasionar|v.|to fascinate|使着迷|v|0|||
+amenazar|v.|to threaten|威胁|v|0|||
+fortalecer|v.|to strengthen|加强、巩固；reforzado adj. 加固的|v|0|||
+derramar|v.|to spill|洒出、溢出|v|1|||
+describir|v.|to describe|描述|v|1|||
+cifrar|v.|to encrypt|加密；descifrar 解密（写了 3 次）|v|1|Tus datos están cifrados.|你的数据已加密。|
+establecer|v.|to establish|建立|v|0|||
+prescindir|v.|to do without|不需要、舍弃（prescindir de）|v|0|||
+pretender|v.|to aim; try|企图、打算（不是"假装"！假装＝fingir）|v|0|||
+disparar|v.|to shoot; fire|发射、按快门；disparador n.m. 快门键|v|1|||
+instar|v.|to urge|敦促|v|0|||
+fomentar|v.|to promote; encourage|促进；= promover, impulsar|v|0|||
+impregnar|v.|to soak; permeate|浸透|v|0|||
+impresionar|v.|to impress|使印象深刻|v|1|||
+resaltar|v.|to highlight; stand out|突出、显眼|v|0|||
+canjear|v.|to redeem; exchange|兑换|v|0|Canjea tus puntos.|兑换积分。|
+aproximarse|v.|to approach|靠近、临近|v|0|||
+aportar|v.|to contribute; bring|带来、贡献；= contribuir|v|1|||
+comprimir|v.|to compress|压缩|v|0|||
+vincular|v.|to link|绑定、连接|v|0|||
+embellecer|v.|to beautify|美化|v|0|||
+trazar|v.|to draw; trace|描画（线）；trazo n.m. 线条、笔触|v|0|||
+restaurar|v.|to restore|恢复、修复|v|1|Restaurar los ajustes de fábrica.|恢复出厂设置。|
+omitir|v.|to omit|省略；omisión n.f. 遗漏|v|0|||
+habilitar|v.|to enable|启用|v|0|Habilita el modo nocturno.|开启夜间模式。|
+empuñar|v.|to grip|握住；empuñadura n.f. 握柄|v|0|||
+latir|v.|to beat|跳动|v|0|||
+afinar|v.|to tune|调音、微调|v|0|||
+apreciar|v.|to appreciate|欣赏、察觉|v|1|||
+rebotar|v.|to bounce|反弹|v|0|El sonido rebota en las paredes.|声音在墙壁间反弹。|
+envolver|v.|to wrap; surround|包、环绕；envolvente adj. 环绕的|v|1|||⚠ 笔记 desenvolver 写成「发展」— desenvolver 是「打开包装」，「发展」是 desarrollar
+conformarse|v.|to settle for|满足于（conformarse con）|v|0|||
+animar|v.|to cheer up; encourage|鼓励、使有精神|v|0|||
+bastar|v.|to be enough|足够；basta con 只要|v|0|Basta con un toque.|轻触一下就行。|
+creer|v.|to believe|相信、认为|v|1|||
+velar|v.|to stay awake; watch over|熬夜；velar por 守护|v|0|||
+probar|v.|to try; test; taste|试、尝、试用；也可「证明」|v|1|||
+potente|adj.|powerful|强大的（写了 2 次）|a|2|Un procesador muy potente.|非常强大的处理器。|
+gigante|adj.|giant|巨大的|a|0|||
+raro|adj.|strange; rare|奇怪的；稀有的|a|0|||⚠ raro 日常更常用「奇怪的」意思
+digno|adj.|worthy|值得的、有尊严的|a|0|||
+portátil|adj.|portable|便携的；也作 n.m. 笔记本电脑（西班牙：ordenador 电脑，不说 computadora）|a|1|||
+compatible|adj.|compatible|兼容的（compatible con）|a|0|Compatible con iOS y Android.|兼容 iOS 和安卓。|
+fiel|adj.|faithful|忠实的；fiabilidad n.f. 可靠性（写了 4 次）|a|2|Un sonido fiel al original.|忠于原声的音质。|
+auténtico|adj.|authentic|真正的、地道的；= genuino（不是"天才"）|a|1|||
+táctil|adj.|touch|触控的；pantalla táctil 触摸屏|a|0|||
+inferior|adj.|lower; bottom|下部的；较差的|a|0|||⚠ inferior 是形容词；「底部」名词是 parte inferior / fondo
+ciego / sordo|adj.|blind / deaf|盲的 / 聋的|a|0|||
+ebrio|adj.|drunk|醉的|a|0|||
+repleto|adj.|packed; full|塞满的（比 lleno 更满）|a|0|||
+uniforme|adj.|uniform; even|均匀的、一致的|a|0|||
+elevado|adj.|high (abstract)|高的（价格、水平）；alto 物理上高|a|0|||
+doméstico|adj.|domestic; household|家用的|a|0|||
+meteorológico|adj.|weather|气象的；previsiones meteorológicas 天气预报|a|0|||
+asequible|adj.|affordable|价格实惠的|a|1|Un precio muy asequible.|价格非常实惠。|
+frontal|adj.|front|前面的；izquierda 左、derecha 右|a|0|La cámara frontal.|前置摄像头。|
+rico / pobre|adj.|rich / poor|富 / 穷|a|0|||
+loco|adj.|crazy|疯；frenético 疯狂的|a|0|||
+relevante|adj.|relevant; important|重要的、突出的；相关的|a|0|||
+antiguo|adj.|old; ancient|古老的；以前的|a|0|||
+cotidiano|adj.|everyday|日常的；rutinario 例行的（写了 3 次）|a|2|Para el uso cotidiano.|适合日常使用。|
+rígido|adj.|rigid|硬的|a|0|||
+pensado|adj.|designed; thought-out|考虑周到的；pensado para 专为…设计|a|0|Pensado para deportistas.|专为运动人群设计。|
+envolvente|adj.|immersive; surround|环绕的；sonido envolvente 环绕声（写了 2 次）|a|1|||
+parcial|adj.|partial|部分的|a|0|||
+prolongado|adj.|prolonged|长时间的|a|0|||
+extrovertido / introvertido|adj.|outgoing / introverted|外向的 / 内向的|a|0|||
+imperial|adj.|imperial|帝国的；emperador n.m. 皇帝|a|0|||
+vecino|n.m. / adj.|neighbour; neighbouring|邻居；邻近的|a|0|||
+atemporal|adj.|timeless|永恒的、经典的|a|1|Un diseño atemporal.|经典永恒的设计。|
+mate|adj.|matte|磨砂的|a|0|Acabado mate.|磨砂表面。|
+excepcional|adj.|exceptional|非凡的；llamativo 醒目的|a|0|||
+macizo|adj.|solid|实心的；= sólido|a|0|||
+mero|adj.|mere|单纯的|a|0|||
+impecable|adj.|impeccable|无可挑剔的（写了 2 次）|a|2|Unos acabados impecables.|无可挑剔的做工。|
+generoso|adj.|generous|大方的|a|1|||
+efímero|adj.|fleeting|短暂的；= fugaz|a|0|||
+severo|adj.|strict; severe|严格的；= estricto|a|0|||
+impactante|adj.|striking|令人震撼的|a|0|||
+radiante|adj.|radiant|容光焕发的|a|0|||
+inmejorable|adj.|unbeatable|好得不能再好的|a|0|||
+agudo|adj.|sharp; high-pitched|尖锐的；高音的|a|1|||
+prodigioso|adj.|prodigious|绝妙的；prodigio n.m. 奇迹|a|0|||
+sorprendente|adj.|surprising|令人惊讶的；sorpresa n.f. 惊喜|a|0|||
+aleatorio|adj.|random|随机的（电脑）；al azar 随机地、碰运气|a|0|Reproducción aleatoria.|随机播放。|
+esencial|adj.|essential|本质的、必不可少的；esencia n.f. 本质、精华|a|1|||
+pena|n.f.|sorrow; pity|遗憾、悲伤；¡Qué pena! 真可惜；merece la pena 值得|n|0|||
+lenguaje|n.m.|language (style)|语言（表达方式）；lengua n.f. 语言、舌头|n|0|||
+sombra|n.f.|shadow; shade|阴影；sombrero n.m. 帽子|n|2|||
+proyecto|n.m.|project|项目|n|0|||
+contraseña|n.f.|password|密码|t|0|||
+clave|n.f.|key (code); key point|关键；密钥；实物钥匙是 llave（写了 3 次）|n|1|Es la clave del éxito.|这是成功的关键。|
+conocimiento|n.m.|knowledge|知识|n|0|||
+vidrio|n.m.|glass|玻璃；cristal 透明玻璃、镜片|n|1|||
+hoja|n.f.|leaf; sheet|叶子；一张（纸）|n|1|||
+entrada|n.f.|entrance; ticket; input|入口；门票|n|0|||
+concierto|n.m.|concert|音乐会|n|0|||
+archivo|n.m.|file|文件；carpeta n.f. 文件夹|t|0|||
+colisión|n.f.|collision|碰撞；= choque|d|0|||
+trayecto|n.m.|journey; route|路程、路上|d|0|||
+maletero|n.m.|boot (car)|后备箱；maleta n.f. 行李箱|d|0|||⚠ 笔记 mala 邮袋 — 是很古旧的用法，mala 现在一般就是「坏的」(malo 的阴性)
+mascota|n.f.|pet|宠物|n|0|||
+carro|n.m.|cart; trolley|在西班牙：手推车、购物车（carro de la compra）；汽车要说 coche|d|0|||⚠ 笔记写 carro＝coche，那是拉美用法；在西班牙「车」一律说 coche
+techo|n.m.|ceiling; roof|天花板、车顶|n|0|||
+mando|n.m.|controller; command|遥控器、手柄；tomar el mando 接管（写了 2 次）|t|1|||
+respuesta|n.f.|answer; response|回答、反应；responder v.|n|1|||
+bache|n.m.|pothole|路面坑洼|d|0|||⚠ 笔记写「水坑」— 水坑是 charco，bache 是「坑洼」
+salpicadero|n.m.|dashboard|仪表台；salpicar v. 溅水|d|0|||
+berlina|n.f.|saloon (car)|四门轿车|d|0|||
+granizo|n.m.|hail|冰雹|e|0|||
+herramienta|n.f.|tool|工具|n|1|||
+hogar|n.m.|home|家；家居（写了 2 次）|n|1|Altavoz inteligente para el hogar.|家用智能音箱。|
+radio / diámetro|n.m.|radius / diameter|半径 / 直径|s|0|||
+barra|n.f.|bar|条、杆|n|0|||
+pista|n.f.|track; clue|跑道、赛道；线索|n|0|||
+caballo|n.m.|horse; horsepower|马；马力|n|0|||
+tarifa|n.f.|rate; fee|资费、价格|n|0|||
+origen|n.m.|origin|起源|n|0|||
+red|n.f.|network|网络|t|0|||
+proporción|n.f.|proportion|比例|n|0|||
+galería|n.f.|gallery|画廊；手机相册|t|0|||
+tendencia|n.f.|trend|潮流、趋势|n|0|||
+capítulo|n.m.|chapter; episode|章节；剧集|n|0|||
+almacenamiento|n.m.|storage|存储空间（ROM）；memoria RAM 运行内存|t|1|256 GB de almacenamiento.|256GB 存储。|
+tiempo real|n.m.|real time|实时|t|0|||
+cena / comida|n.f.|dinner / lunch|晚餐 / 午餐；almuerzo 在西班牙常指上午十一点左右的加餐|f|0|¿Quedamos para comer?|一起吃午饭吗？|⚠ 笔记写 almuerzo＝午餐；在西班牙午饭最常说 comida，almuerzo 多指上午的加餐（各地区有差别）
+vela|n.f.|candle; sail|蜡烛；帆（barco de vela 帆船）|n|0|||
+vista|n.f.|sight; view|视力；景色|n|0|||
+palabra|n.f.|word|单词|n|0|||
+cuaderno|n.m.|notebook|笔记本|n|0|||
+confianza|n.f.|trust; confidence|信任、信心（写了 2 次）|n|2|Da confianza a los distribuidores.|给经销商信心。|
+volumen|n.m.|volume|体积；音量|n|0|||
+bienestar|n.m.|well-being|健康、幸福|n|0|||
+perfil|n.m.|profile|侧面、轮廓；个人资料|n|0|||
+imán|n.m.|magnet|磁铁（写了 2 次）|t|0|||
+fibra de aramida|n.f.|aramid fibre|芳纶纤维|t|0|||
+paisaje|n.m.|landscape|风景|n|2|||
+inmersión|n.f.|immersion|沉浸|n|0|||
+protagonista|n.m./f.|protagonist|主角|n|0|||
+amistad|n.f.|friendship|友谊；amistades 朋友们|n|0|||
+recordatorio|n.m.|reminder|提醒；récord n.m. 纪录|t|0|||
+reseña|n.f.|review|评测、点评|n|0|||
+leyenda|n.f.|legend|传奇|n|0|||
+tecnología puntera|n.f.|cutting-edge technology|尖端技术|t|0|||
+eficiencia|n.f.|efficiency|效率|n|0|||
+plata / latón|n.f. / n.m.|silver / brass|银 / 黄铜|n|0|||
+sujeto|n.m.|subject|主体；拍摄对象|p|0|||⚠ 笔记写 object — sujeto＝subject，object 是 objeto
+diafragma|n.m.|aperture; diaphragm|光圈（相机）；振膜（扬声器）|p|1|||
+obturador|n.m.|shutter|快门；obturación lenta 慢门|p|1|||
+alma|n.f.|soul|灵魂（用 el alma）|n|0|||
+ranura|n.f.|slot|插槽；ranura SIM 卡槽|t|0|||
+predecesor|n.m.|predecessor|前代产品|t|0|Más ligero que su predecesor.|比上一代更轻。|
+retrato|n.m.|portrait|人像；modo retrato 人像模式|p|1|||
+eje|n.m.|axis; axle|轴；estabilización en 3 ejes 三轴稳定|p|0|||
+alcance|n.m.|reach; range|范围；está a tu alcance 触手可及|n|1|||
+distancia focal|n.f.|focal length|焦距；distancia 距离|p|1|||
+teleobjetivo|n.m.|telephoto lens|长焦镜头|p|0|||
+definición|n.f.|definition; resolution|清晰度；定义（写了 2 次）|p|1|||
+maquillaje|n.m.|make-up|化妆|n|0|||
+tez|n.f.|complexion|肤色|n|0|||
+gama|n.f.|range|产品系列；gama alta 高端、ultra alta gama 超高端|t|0|||
+posproducción|n.f.|post-production|后期制作|p|0|||
+metraje|n.m.|footage|影片素材、片长|p|0|||
+gesto|n.m.|gesture|手势；表情|t|0|||
+gradación|n.f.|gradation|渐变、层次；gradación de color 色彩渐变|p|0|||
+tarjeta de memoria|n.f.|memory card|存储卡|t|0|||
+luz de relleno|n.f.|fill light|补光灯|p|0|||
+juego|n.m.|set; game|一套；游戏；juego de filtros ND 滤镜套装|n|0|||
+alta fidelidad|n.f.|high fidelity|高保真 Hi-Fi|t|0|||
+rincón|n.m.|corner|角落（室内）|n|1|||
+excursión|n.f.|trip; excursion (speaker)|远足；扬声器「冲程」alta excursión 长冲程|t|0|||
+altavoz de graves / agudos|n.m.|woofer / tweeter|低音 / 高音扬声器|t|0|||
+frecuencias bajas / altas|n.f.pl.|low / high frequencies|低频 / 高频|t|0|||
+matiz|n.m.|nuance; shade|细微差别、色调|n|0|||
+pared / muro|n.f. / n.m.|wall / outer wall|墙壁 / 围墙|n|0|||
+miedo|n.m.|fear|害怕；口语 de miedo＝超棒|n|1|Suena de miedo.|听起来超棒！|⚠ 笔记写「听起来很可怕」— 口语 de miedo 恰恰是「好得不得了」，做音频产品很常用
+catálogo|n.m.|catalogue|目录|n|0|||
+compás|n.m.|rhythm; beat|节拍|n|0|||
+portada|n.f.|cover; front page|封面|n|0|||
+estéreo|n.m.|stereo|立体声|t|0|||
+susurro|n.m.|whisper|低语|n|0|||
+invitado|n.m.|guest|客人|n|0|||
+suscripción|n.f.|subscription|订阅|t|0|||
+sinónimo / antónimo|n.m.|synonym / antonym|同义词 / 反义词|n|0|||
+noticia|n.f.|news|新闻、消息|n|0|||
+armonía|n.f.|harmony|和谐（写了 2 次）|n|1|||
+cerebro|n.m.|brain|大脑（写了 2 次）|b|0|||
+de serie|phr.|as standard|标配、出厂自带（对比 fuera de serie 非凡的）|t|1|Incluye estuche de carga de serie.|标配充电盒。|
+persiana|n.f.|blind (window)|百叶窗（确实来自 persa 波斯）|n|0|||
+domótica|n.f.|home automation|智能家居|t|0|||
+montón|n.m.|pile; loads|一堆、大量|n|0|||
+anuncio / publicidad|n.m. / n.f.|advert / advertising|广告|n|1|||
+paleta|n.f.|palette; spatula|调色板；铲子|n|0|||
+harina|n.f.|flour|面粉|f|0|||
+mantequilla / manteca|n.f.|butter / lard|黄油 / 猪油、脂肪（西班牙：manteca＝猪油，黄油只说 mantequilla）|f|0|||
+crema|n.f.|cream (lotion); creamy soup|护肤霜；浓汤（crema de calabaza 南瓜浓汤）；做菜、蛋糕用的奶油在西班牙叫 nata|f|0|||
+malla|n.f.|mesh|网格、网布|n|0|||
+tinta|n.f.|ink|墨水|n|0|||
+ventilador|n.m.|fan|风扇；ventilador de techo 吊扇|n|0|||
+azar|n.m.|chance|运气；al azar 随机|n|0|||
+humedad|n.f.|humidity|湿度|e|0|||
+monóxido / dióxido de carbono|n.m.|carbon monoxide / dioxide|一氧化碳 / 二氧化碳|e|0|||
+ojo|n.m.|eye|眼睛|b|0|||
+palma|n.f.|palm|手掌|b|0|||
+labio|n.m.|lip|嘴唇|b|0|||
+pecho|n.m.|chest|胸|b|0|||⚠ 笔记写「胸、肺」— 肺是 pulmón
+estómago|n.m.|stomach|胃|b|0|||
+hígado / pulmón|n.m.|liver / lung|肝 / 肺|b|0|||
+pierna / pie|n.f. / n.m.|leg / foot|腿 / 脚|b|0|||
+rodilla|n.f.|knee|膝盖|b|0|||
+barriga|n.f.|belly|肚子|b|0|||
+cabeza / cara|n.f.|head / face|头 / 脸|b|0|||
+mano / puño|n.f. / n.m.|hand / fist|手 / 拳头|b|0|||
+barbilla / barba|n.f.|chin / beard|下巴 / 胡子|b|0|||
+enero|n.m.|January|一月|x|0|||
+febrero|n.m.|February|二月|x|0|||
+marzo|n.m.|March|三月 · 来自战神 Mars|x|0|||
+abril|n.m.|April|四月 · 拉丁语 aperire「打开」，万物复苏|x|0|||
+mayo|n.m.|May|五月 · 女神 Maia|x|0|||
+junio|n.m.|June|六月 · 女神 Juno|x|0|||
+julio|n.m.|July|七月 · 尤利乌斯·凯撒 Julius Caesar|x|0|||
+agosto|n.m.|August|八月 · 奥古斯都 Augustus|x|0|||
+septiembre|n.m.|September|九月 · septem「七」（古罗马历第 7 个月）|x|0|||
+octubre|n.m.|October|十月 · octo「八」|x|0|||
+noviembre|n.m.|November|十一月 · novem「九」|x|0|||
+diciembre|n.m.|December|十二月 · decem「十」|x|0|||
+lunes|n.m.|Monday|周一 · Luna 月亮|x|0|||
+martes|n.m.|Tuesday|周二 · 战神 Marte（火星）|x|0|||
+miércoles|n.m.|Wednesday|周三 · Mercurio 水星（注意重音 é）|x|0|||
+jueves|n.m.|Thursday|周四 · Júpiter 木星|x|0|||
+viernes|n.m.|Friday|周五 · Venus 金星|x|0|||
+sábado|n.m.|Saturday|周六 · 来自希伯来语 sabbat 安息日|x|0|||⚠ 笔记写「农业之神 Saturno」— 那是英语 Saturday 的来源；西语 sábado 来自 sabbat（安息日）
+domingo|n.m.|Sunday|周日 · dies Dominicus「主日」|x|0|||
+primavera / verano|n.f. / n.m.|spring / summer|春 / 夏|x|0|||
+otoño / invierno|n.m.|autumn / winter|秋 / 冬|x|0|||
+estación|n.f.|season; station|季节；车站|x|0|||
+semana / mes|n.f. / n.m.|week / month|周 / 月|x|0|||
+uno · dos · tres · cuatro · cinco|num.|one to five|1–5|x|0|||
+seis · siete · ocho · nueve · diez|num.|six to ten|6–10|x|0|||
+once · doce · trece|num.|11 · 12 · 13|11 · 12 · 13|x|0|||
+catorce · quince|num.|14 · 15|14 · 15|x|0|||
+dieciséis … diecinueve|num.|16 … 19|16 … 19（dieci + 个位）|x|0|||
+veinte · veintitrés|num.|20 · 23|20 · 23（注意 veintitrés 有重音）|x|0|||
+treinta · cuarenta · cincuenta|num.|30 · 40 · 50|30 · 40 · 50|x|0|||
+sesenta · setenta · ochenta · noventa|num.|60 · 70 · 80 · 90|60 · 70 · 80 · 90（sesenta 六十 ≠ setenta 七十）|x|1|||
+cien / ciento|num.|one hundred|100：单独用 cien；后面接数时用 ciento（ciento uno 101）|x|1|||
+doscientos · trescientos · cuatrocientos|num.|200 · 300 · 400|200 · 300 · 400|x|0|||
+quinientos|num.|500|500（不是 cincocientos！）|x|1|||
+seiscientos · setecientos|num.|600 · 700|600 · 700（不是 sietecientos！）|x|1|||
+ochocientos · novecientos|num.|800 · 900|800 · 900（不是 nuevecientos！）|x|1|||
+mil · un millón|num.|thousand · million|1 000 · 1 000 000；diez mil 一万、cien mil 十万|x|0|123.456.789 = ciento veintitrés millones cuatrocientos cincuenta y seis mil setecientos ochenta y nueve||
+primero · segundo · tercero|adj.|first · second · third|第一 · 第二 · 第三|x|0|||
+cuarto · quinto · sexto|adj.|fourth · fifth · sixth|第四 · 第五 · 第六（笔记 Qarto → cuarto）|x|0|||
+séptimo · octavo · noveno · décimo|adj.|7th · 8th · 9th · 10th|第七 · 第八 · 第九 · 第十|x|0|||
+undécimo · duodécimo|adj.|11th · 12th|第十一 · 第十二；之后 decimotercero…decimonoveno|x|0|||
+vigésimo · centésimo · milésimo|adj.|20th · 100th · 1000th|第二十 · 第一百 · 第一千|x|0|||
+último|adj.|last|最后的|x|0|||`;
+FAM.push(
+["sombra 影","sombra 阴影 → sombrero 帽子（遮阴的东西）· asombrar 使吃惊 · asombroso 惊人的",""],
+["fiel 忠实","fiel 忠实的 → fiable 可靠的 · fiabilidad 可靠性 · confiar 信任 · confianza 信心",""],
+["prescindir 舍弃","prescindir de 不需要 → prescindible 可有可无 · imprescindible 必不可少",""],
+["vestir / tocar","vestir 穿衣 → revestir 包覆｜tocar 碰 → retocar 修图",""],
+["cifrar 加密","cifrar 加密 → descifrar 解密 · cifra 数字",""],
+["envolver 包","envolver 包、环绕 → envolvente 环绕的 · desenvolver 打开包装",""],
+["puño 拳","puño 拳头 → empuñar 握住 · empuñadura 握柄",""],
+["-ésimo 序数","vigésimo 20th · trigésimo 30th · cuadragésimo 40th · quincuagésimo 50th · centésimo 100th · milésimo 1000th",""],
+["拉丁数字月份","septiembre ← septem 7 · octubre ← octo 8 · noviembre ← novem 9 · diciembre ← decem 10（古罗马历从三月开始，所以都往后错两个月）",""]);
+CONF.push(
+["auriculares ≠ audífono","在西班牙：auriculares＝耳机，cascos＝头戴式耳机（口语），audífono＝助听器。"],
+["coche ≠ carro","在西班牙：coche＝汽车，carro＝手推车、购物车。"],
+["comida · almuerzo","在西班牙：comida＝午饭（也泛指食物），cena＝晚饭，almuerzo 多指上午加餐。"],
+["nata · crema","在西班牙：nata＝做菜、蛋糕用的奶油；crema＝护肤霜、浓汤。"],
+["de serie ≠ fuera de serie","de serie＝标配；fuera de serie＝非凡、出众。"],
+["partido · partida","sacar partido 充分利用；partido 比赛、政党；partida 一局（游戏）、出发、款项。split 是 dividir。"],
+["clave ≠ llave","clave 密码、关键（抽象）；llave 实物钥匙。"],
+["conservar · guardar","conservar 保持、保存（状态）；guardar 保存文件、收好。"],
+["aumentar ≠ añadir","aumentar 增加数量；añadir 添加东西。"],
+["comprobar · probar","probar 试、尝、试用；comprobar 核实是否正确。"],
+["distinto · distancia · destino","distinto 不同的；distancia 距离；destino 目的地。"],
+["cobrar · recobrar","cobrar 收钱；recobrar ＝ recuperar 重新获得。"],
+["pretender ≠ pretend","pretender 企图、打算；假装是 fingir。"],
+["sino ≠ si no","sino 而是（no A sino B）；si no 否则、如果不。"],
+["resumir ≠ sumir","resumir 概括；sumir 使陷入、沉浸。"],
+["dirigir ≠ conducir","dirigir 引导、领导；conducir 驾驶。"],
+["de miedo","Suena de miedo 在口语里是「听起来超棒」，不是「可怕」。"],
+["sesenta ≠ setenta","sesenta 60（seis）；setenta 70（siete）。"]);
+FIX.push("audífono 在西班牙多指助听器，耳机用 auriculares","carro＝coche 是拉美用法，西班牙说 coche","almuerzo 在西班牙多指上午加餐，午饭说 comida","suena de miedo＝听起来超棒（不是很可怕）","dirigir 不是「驾驶」，驾驶是 conducir","respaldar 不是 backup，备份是 copia de seguridad","desenvolver＝打开包装，「发展」是 desarrollar","bache＝坑洼，水坑是 charco","en cuestión de＝在…之内（不是「大约」）","sujeto＝subject，object 是 objeto","fluidez 是名词 fluency；fluently＝con fluidez","pecho＝胸，肺是 pulmón","sábado 来自 sabbat，不是 Saturno","cumple a sueño → cumplir un sueño","Qarto → cuarto；véintitres → veintitrés；Miercoles → miércoles","achivo → archivo；trayect → trayecto","partida 不是 split（分开＝dividir / partir）","mala 邮袋是古旧用法，现在 mala＝坏的");
+</script>
+<script>
+{
+const CATS={c:"连接词·短语",v:"动词",a:"形容词",n:"名词",b:"身体健康",f:"食物味道",d:"开车交通",s:"形状数量",e:"自然环境",t:"产品科技",p:"拍照影音",x:"时间数字"};
+const CCOL={c:"#7a4fd6",v:"#c41e3a",a:"#1f8a70",n:"#3d6fd8",b:"#d9468f",f:"#e07b00",d:"#2a9bb5",s:"#6b7a20",e:"#4c9a2a",t:"#5a5a8a",p:"#b0503a",x:"#8a6200"};
+const M={};META.trim().split("\n").forEach(l=>{const p=l.split("|");M[p[0]]=p});
+const W=RAW.trim().split("\n").map(l=>{const p=l.split("|"),m=M[p[0]]||[];return{es:p[0],zh:p[1],c:p[2],lv:Math.max(+p[3]||0,+m[4]||0),ex:p[4]||"",exz:p[5]||"",pos:m[1]||"",en:m[2]||"",note:m[3]||""}}).concat(RAW2.trim().split("\n").map(l=>{const p=l.split("|");return{es:p[0],pos:p[1],en:p[2],zh:p[3],c:p[4],lv:+p[5]||0,ex:p[6]||"",exz:p[7]||"",note:p[8]||""}}));
+const PG=w=>/^n\./.test(w.pos)?"n":/^v\./.test(w.pos)?"v":/^adj/.test(w.pos)?"adj":/^adv/.test(w.pos)?"adv":"phr";
+const INT=[0,1,2,4,7,15,30],DAY=864e5,KEY="cuaderno-es-v1";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const stars=n=>n>=2?"★★":n==1?"★":"";
+let view="study",pg="all",cat="all",dir="es",only=false,queue=[],qi=0,flipped=false,done=0;
+const say=t=>{const c=t.split("/")[0].replace(/\(.*?\)/g,"");if(window.AndroidTTS){try{AndroidTTS.speak(c)}catch(e){}return}try{const u=new SpeechSynthesisUtterance(t.split("/")[0].replace(/\(.*?\)/g,""));u.lang="es-ES";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+function famFor(w){const k=w.es.split(/[ /(]/)[0].toLowerCase();if(k.length<3)return"";const f=FAM.find(f=>f[1].toLowerCase().split(/[^a-záéíóúñü]+/).includes(k));return f?f[0]+"："+f[1]:""}
+function stats(){const now=Date.now();let m=0,s=0,due=0;W.forEach(w=>{const x=S[w.es];if(x){s++;if(x.b>=4)m++;if(x.d<=now)due++}});
+$("#stats").innerHTML=`<span><b>${W.length}</b>个词条</span><span><b>${W.filter(w=>w.lv>=2).length}</b>个重点</span><span><b>${s}</b>已学</span><span><b>${m}</b>已掌握</span><span><b>${due}</b>待复习</span>`}
+function pool(){return W.filter(w=>(cat=="all"||w.c==cat)&&(pg=="all"||PG(w)==pg)&&(!only||w.lv>=1))}
+function build(){const now=Date.now(),p=pool();const due=p.filter(w=>S[w.es]&&S[w.es].d<=now).sort((a,b)=>S[a.es].d-S[b.es].d);
+const nw=p.filter(w=>!S[w.es]).sort((a,b)=>b.lv-a.lv||Math.random()-.5).slice(0,20);
+queue=due.concat(nw).slice(0,30);qi=0;done=0;flipped=false}
+function catSel(){return`<select id="pg" aria-label="词性">${[["all","全部词性"],["n","n. 名词"],["v","v. 动词"],["adj","adj. 形容词"],["adv","adv. 副词"],["phr","短语·其他"]].map(([k,v])=>`<option value="${k}" ${pg==k?"selected":""}>${v}</option>`).join("")}</select><select id="cat" aria-label="分类"><option value="all">全部分类</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${cat==k?"selected":""}>${v}</option>`).join("")}</select>`}
+function study(){const w=queue[qi];
+let h=`<div class="bar">${catSel()}<button class="chip ${dir=="es"?"on":""}" id="d1">西→中</button><button class="chip ${dir=="zh"?"on":""}" id="d2">中→西</button><button class="chip ${only?"on":""}" id="on">只看重点★</button></div>`;
+if(!w){h+=`<div class="empty"><div class="big">¡Muy bien!</div>这一轮完成了 ${done} 张。<br>到期的词会自动回来复习。<br><br><button class="main-btn" id="again">再来一轮</button></div>`;$("#main").innerHTML=h;bindStudy();return}
+const front=dir=="es"?w.es:w.zh,back=dir=="es"?w.zh:w.es,st=S[w.es];
+h+=`<div class="meta"><span>${qi+1} / ${queue.length}</span><span>${st?"复习 · 第"+st.b+"级":"新词"}</span></div><div class="prog"><div style="width:${qi/queue.length*100}%"></div></div>
+<div class="card" id="card" tabindex="0"><span class="tag"><span class="dot" style="background:${CCOL[w.c]};margin:0 6px 0 0"></span>${CATS[w.c]}</span><span class="stars">${stars(w.lv)}</span><button class="say" id="say" aria-label="朗读">🔊</button>
+<div class="w ${dir=="zh"?"zh":""}">${esc(front)}</div>${!flipped&&dir=="es"&&w.pos?`<div class="hint"><b>${esc(w.pos)}</b></div>`:""}`;
+if(!flipped)h+=`<div class="hint">点卡片看答案（或按空格）</div>`;
+else{h+=`<div class="pos"><b>${esc(w.pos)}</b> ${esc(w.en)}</div><div class="m ${dir=="es"?"zh":""}">${esc(back)}</div>`;if(w.note)h+=`<div class="note">${w.note.startsWith("⚠")?"":"💡 "}${esc(w.note)}</div>`;if(w.ex)h+=`<div class="ex">${esc(w.ex)}<i>${esc(w.exz)}</i></div>`;const f=famFor(w);if(f)h+=`<div class="fam">词族 · ${esc(f)}</div>`}
+h+=`</div>`;
+if(flipped)h+=`<div class="ans"><button class="b0" data-a="0">不认识<small>1分钟后再来</small></button><button class="b1" data-a="1">模糊<small>稍后再来</small></button><button class="b2" data-a="2">记住了<small>${INT[Math.min((st?st.b:0)+1,6)]}天后</small></button></div>`;
+$("#main").innerHTML=h;bindStudy()}
+function bindStudy(){$("#cat").onchange=e=>{cat=e.target.value;build();study()};$("#pg").onchange=e=>{pg=e.target.value;build();study()};$("#d1").onclick=()=>{dir="es";study()};$("#d2").onclick=()=>{dir="zh";study()};$("#on").onclick=()=>{only=!only;build();study()};
+const a=$("#again");if(a)a.onclick=()=>{build();study()};
+const c=$("#card");if(c)c.onclick=e=>{if(e.target.id=="say")return;flipped=!flipped;study()};
+const s=$("#say");if(s)s.onclick=()=>say(queue[qi].es);
+document.querySelectorAll(".ans button").forEach(b=>b.onclick=()=>answer(+b.dataset.a))}
+function answer(a){const w=queue[qi],now=Date.now(),st=S[w.es]||{b:0,d:0,n:0};st.n++;
+if(a==0){st.b=0;st.d=now+6e4;queue.splice(Math.min(qi+4,queue.length),0,w)}
+else if(a==1){st.b=Math.max(st.b,1);st.d=now+DAY/2;queue.splice(Math.min(qi+8,queue.length),0,w)}
+else{st.b=Math.min(st.b+1,6);st.d=now+INT[st.b]*DAY;done++}
+S[w.es]=st;save();qi++;flipped=false;stats();study()}
+let Q=[],qn=0,score=0,picked=null;
+function newQuiz(){const p=pool().filter(w=>!w.zh.includes("：")),src=p.slice().sort((a,b)=>{const sa=S[a.es],sb=S[b.es];return (b.lv-(sb?sb.b:0))-(a.lv-(sa?sa.b:0))+Math.random()*2-1});
+Q=src.slice(0,10).map(w=>{const same=W.filter(x=>x!==w&&x.c==w.c);const o=[w];while(o.length<4&&same.length){o.push(same.splice(Math.floor(Math.random()*same.length),1)[0])}return{w,o:o.sort(()=>Math.random()-.5)}});qn=0;score=0;picked=null}
+function quiz(){let h=`<div class="bar">${catSel()}<button class="chip ${dir=="es"?"on":""}" id="d1">西→中</button><button class="chip ${dir=="zh"?"on":""}" id="d2">中→西</button></div>`;
+if(!Q.length)newQuiz();
+if(qn>=Q.length){h+=`<div class="empty"><div class="big">${score} / ${Q.length}</div>答错的词已放回复习队列。<br><br><button class="main-btn" id="nq">再测一组</button></div>`;$("#main").innerHTML=h;bindQuiz();return}
+const q=Q[qn];h+=`<div class="meta"><span>第 ${qn+1} 题 / ${Q.length}</span><span>得分 ${score}</span></div><div class="prog"><div style="width:${qn/Q.length*100}%"></div></div>
+<div class="box" style="text-align:center"><div class="big ${dir=="zh"?"zh":""}" style="font-size:28px">${esc(dir=="es"?q.w.es:q.w.zh)}</div><div class="hint" style="color:var(--mut)">${esc(q.w.pos)}${dir=="zh"?" · "+esc(q.w.en):""}</div></div>`;
+h+=q.o.map((o,i)=>{let c="";if(picked!==null){if(o===q.w)c="r";else if(i===picked)c="x"}return`<button class="opt ${c}" data-i="${i}">${esc(dir=="es"?o.zh:o.es)}${dir=="es"&&o.en?`<small> · ${esc(o.en)}</small>`:""}</button>`}).join("");
+if(picked!==null){if(q.w.note)h+=`<div class="note">${esc(q.w.note)}</div>`;if(q.w.ex)h+=`<div class="ex">${esc(q.w.ex)}<i>${esc(q.w.exz)}</i></div>`;h+=`<div style="text-align:right;margin-top:12px"><button class="main-btn" id="nx">下一题</button></div>`}
+$("#main").innerHTML=h;bindQuiz()}
+function bindQuiz(){$("#cat").onchange=e=>{cat=e.target.value;Q=[];quiz()};$("#pg").onchange=e=>{pg=e.target.value;Q=[];quiz()};$("#d1").onclick=()=>{dir="es";quiz()};$("#d2").onclick=()=>{dir="zh";quiz()};
+const n=$("#nq");if(n)n.onclick=()=>{Q=[];quiz()};const x=$("#nx");if(x)x.onclick=()=>{qn++;picked=null;quiz()};
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(picked!==null)return;picked=+b.dataset.i;const q=Q[qn];
+if(q.o[picked]===q.w)score++;else{S[q.w.es]={b:0,d:Date.now(),n:(S[q.w.es]?S[q.w.es].n:0)+1};save();stats()}quiz()})}
+let term="",sort="lv";
+function list(){let h=`<div class="bar"><input id="q" type="search" placeholder="搜索西语或中文…" value="${esc(term)}" style="flex:1 1 200px">${catSel()}<select id="so"><option value="lv">重点优先</option><option value="az" ${sort=="az"?"selected":""}>A→Z</option><option value="weak" ${sort=="weak"?"selected":""}>最不熟优先</option></select></div>`;
+let p=W.filter(w=>(cat=="all"||w.c==cat)&&(pg=="all"||PG(w)==pg)&&(term!="⚠"||w.note.includes("⚠"))&&(!term||term=="⚠"||(w.es+w.zh+w.en).toLowerCase().includes(term.toLowerCase())));
+const lvl=w=>S[w.es]?S[w.es].b:-1;
+p.sort(sort=="az"?(a,b)=>a.es.localeCompare(b.es,"es"):sort=="weak"?(a,b)=>lvl(a)-lvl(b)||b.lv-a.lv:(a,b)=>b.lv-a.lv||a.es.localeCompare(b.es,"es"));
+h+=`<div class="meta"><span>${p.length} 条</span><span>彩点＝分类 · ★＝你划线的重点 · <button class="chip" id="warn" style="min-height:32px;padding:4px 10px">只看 ⚠ 需注意</button></span></div>`;
+h+=p.map(w=>{const b=lvl(w);return`<div class="row"><span class="es">${esc(w.es)}<span class="dot" style="background:${CCOL[w.c]}"></span></span><span class="lv">${stars(w.lv)} ${b<0?"":b>=4?"✓":"·".repeat(b+1)}</span><span class="cn"><i class="pb">${esc(w.pos)}</i> ${esc(w.en)}<br><span class="zh">${esc(w.zh)}</span>${w.note?`<br><span class="nt">${esc(w.note)}</span>`:""}</span></div>`}).join("")||`<div class="empty">没找到</div>`;
+$("#main").innerHTML=h;const q=$("#q");q.oninput=e=>{term=e.target.value;list();const n=$("#q");n.focus();n.setSelectionRange(n.value.length,n.value.length)};$("#cat").onchange=e=>{cat=e.target.value;list()};$("#pg").onchange=e=>{pg=e.target.value;list()};$("#so").onchange=e=>{sort=e.target.value;list()};$("#warn").onclick=()=>{term=term=="⚠"?"":"⚠";list()}}
+function roots(){$("#main").innerHTML=`<p class="mut zh" style="color:var(--mut)">记一个词根，一串词一起记住。</p>`+FAM.map(f=>`<div class="box"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p>${f[2]?`<div class="ex">${esc(f[2])}</div>`:""}</div>`).join("")}
+function conf(){$("#main").innerHTML=`<p style="color:var(--mut)">你笔记里反复出现、容易搞混的词：</p>`+CONF.map(c=>`<div class="box"><h3>${esc(c[0])}</h3><p class="zh">${esc(c[1])}</p></div>`).join("")+`<details><summary>笔记里需要更正的地方（${FIX.length} 处）</summary><ul>${FIX.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`}
+function go(v){view=v;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));({study,quiz,list,roots,conf})[v]();window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.addEventListener("keydown",e=>{if(view!="study"||e.target.tagName=="INPUT"||e.target.tagName=="SELECT")return;if(e.code=="Space"){e.preventDefault();flipped=!flipped;study()}else if(flipped&&"123".includes(e.key))answer(+e.key-1)});
+build();stats();go("study");
+}
+</script></body></html>
